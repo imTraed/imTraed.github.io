@@ -1,7 +1,7 @@
 :root {
     --bg-main: #000000;
-    --accent-gradient: linear-gradient(135deg, #5077EB 0%, #5A50EB 100%);
-    --accent-color: #5077EB;
+    --accent-gradient: linear-gradient(135deg, #A3EB5A 0%, #059669 100%);
+    --accent-color: #A3EB5A;
     --text-primary: #ffffff;
     --text-secondary: #86868b;
     --glass-bg: rgba(28, 28, 30, 0.6);
@@ -11,12 +11,13 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-body {
+html, body {
     background-color: var(--bg-main);
     color: var(--text-primary);
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     overflow-x: hidden;
     line-height: 1.5;
+    -webkit-font-smoothing: antialiased; /* Suavizado de fuente Apple */
 }
 
 #canvas-bg {
@@ -24,7 +25,7 @@ body {
     background: radial-gradient(circle at 50% 50%, #111111 0%, #000000 100%);
 }
 
-/* --- ESCRITORIO (BASE) --- */
+/* ============ ESCRITORIO (BASE) ============ */
 .slider-container {
     display: flex; width: 400vw; height: 100vh;
     transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
@@ -54,51 +55,74 @@ body {
 .nav-trigger:hover .nav-icon i { color: black; }
 .hidden { opacity: 0; pointer-events: none; }
 
-/* UI Elements */
+/* UI Elements Premium */
 .gradient-text { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.section-title { font-size: 3.5rem; font-weight: 800; margin-bottom: 50px; }
+.section-title { font-size: 3.5rem; font-weight: 800; margin-bottom: 50px; letter-spacing: -1px; }
+
 .hero-badge {
     display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(52, 211, 153, 0.1); color: var(--accent-color);
-    padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 25px;
+    background: rgba(52, 211, 153, 0.15); color: var(--accent-color);
+    padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 25px;
+    border: 1px solid rgba(52, 211, 153, 0.2);
 }
-.apple-title { font-size: 5.5rem; font-weight: 800; line-height: 1.05; letter-spacing: -2.5px; margin-bottom: 25px; }
-.hero-subtitle { font-size: 1.35rem; color: var(--text-secondary); margin-bottom: 40px; }
-.hero-actions { display: flex; gap: 15px; flex-wrap: wrap; }
-.btn-apple-primary { background: white; color: black; padding: 14px 32px; border-radius: 30px; text-decoration: none; font-weight: 600; display: inline-flex; gap: 10px; align-items: center;}
-.btn-apple-secondary { background: rgba(255,255,255,0.1); color: white; padding: 14px 32px; border-radius: 30px; text-decoration: none; font-weight: 600; display: inline-flex; gap: 10px; align-items: center;}
 
-/* Paneles */
+.apple-title { 
+    font-size: 5rem; font-weight: 800; line-height: 1.05; letter-spacing: -2px; margin-bottom: 25px; 
+}
+.hero-subtitle { 
+    font-size: 1.5rem; color: var(--text-secondary); margin-bottom: 40px; font-weight: 400; line-height: 1.4;
+}
+.hero-actions { display: flex; gap: 15px; flex-wrap: wrap; }
+
+/* Botones Apple Style */
+.btn-apple-primary { 
+    background: white; color: black; padding: 14px 32px; border-radius: 30px; 
+    text-decoration: none; font-weight: 600; display: inline-flex; gap: 10px; align-items: center;
+    transition: transform 0.2s;
+}
+.btn-apple-secondary { 
+    background: rgba(255,255,255,0.1); color: white; padding: 14px 32px; border-radius: 30px; 
+    text-decoration: none; font-weight: 600; display: inline-flex; gap: 10px; align-items: center;
+    backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.05);
+}
+.btn-apple-primary:active, .btn-apple-secondary:active { transform: scale(0.96); }
+
+/* Paneles de Vidrio */
 .apple-glass-pane {
     background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border); border-radius: 24px; padding: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 }
+
 .about-pane { display: flex; gap: 50px; align-items: center; }
 .about-bio { flex: 1.2; }
-.lead-text { font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; }
+.lead-text { font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; color:white; }
 .about-highlights { display: flex; flex-direction: column; gap: 30px; }
 .highlight-item { display: flex; gap: 20px; }
 .highlight-item i { font-size: 1.8rem; color: var(--accent-color) !important; }
 
 .stack-pane { display: flex; justify-content: space-between; padding: 60px; }
 .stack-divider { width: 1px; background: var(--glass-border); margin: 0 40px; }
-.stack-list li { display: flex; gap: 10px; margin-bottom: 15px; color: var(--text-secondary); }
-.stack-list li i { color: var(--accent-color) !important; width: 20px; text-align: center; }
+.stack-list li { display: flex; gap: 12px; margin-bottom: 16px; color: var(--text-secondary); font-size: 1.1rem; }
+.stack-list li i { color: var(--accent-color) !important; width: 24px; text-align: center; }
 
 /* Proyectos Desktop (Vertical) */
 .full-height-content { height: 100vh; padding-top: 60px; display: flex; flex-direction: column; align-items: center; }
 .project-vertical-feed { width: 100%; max-width: 900px; height: 80vh; overflow-y: auto; scroll-snap-type: y mandatory; padding: 20px; scrollbar-width: none; }
+.project-vertical-feed::-webkit-scrollbar { display: none; }
+
 .project-card-large {
-    display: flex; align-items: center; gap: 30px; min-height: 300px; margin-bottom: 40px;
+    display: flex; align-items: center; gap: 40px; min-height: 350px; margin-bottom: 40px;
     background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border);
-    border-radius: 24px; padding: 30px; scroll-snap-align: center;
+    border-radius: 28px; padding: 40px; scroll-snap-align: center;
 }
-.card-visual { flex: 0.8; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.03); border-radius: 16px; height: 100%; min-height: 200px; }
-.accent-icon-large { font-size: 3.5rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.card-visual { flex: 0.8; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.03); border-radius: 20px; height: 100%; min-height: 220px; }
+.accent-icon-large { font-size: 4rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .card-details { flex: 1.5; }
-.p-stack span { font-size: 0.75rem; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 12px; margin-right: 5px; color: #ccc;}
-.full-width { width: 100%; margin-top: 15px; border: none; cursor: pointer; }
-.mobile-arrow { display: none; } /* Oculto en Desktop */
+.project-card-large h3 { font-size: 2rem; font-weight: 700; margin: 10px 0; color: white; }
+.p-category { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-secondary); font-weight: 600; }
+.p-stack span { font-size: 0.8rem; background: rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 12px; margin-right: 6px; color: #ddd;}
+.full-width { width: 100%; margin-top: 20px; border: none; cursor: pointer; }
 
 /* Modal */
 .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; display: none; align-items: center; justify-content: center; }
@@ -107,93 +131,87 @@ body {
 
 
 /* ==========================================================================
-   MÓVIL DEFINITIVO
+   DISEÑO MÓVIL PREMIUM (APPLE STYLE)
    ========================================================================== */
 @media (max-width: 900px) {
     
-    /* 1. RESETEAR A SCROLL VERTICAL NORMAL */
-    body { 
-        overflow-y: auto !important; 
-        height: auto; 
-    }
-
-    .slider-container { 
-        display: block; 
-        width: 100%; 
-        height: auto; 
-        transform: none !important; /* Anula JS */
-    }
-
+    /* 1. ESTRUCTURA */
+    body { overflow-y: auto !important; height: auto; }
+    .slider-container { display: block; width: 100%; transform: none !important; height: auto; }
     .slide { 
-        width: 100%; 
-        height: auto; 
-        min-height: auto; 
-        padding: 60px 20px; 
-        display: block; 
-        margin-bottom: 50px;
+        width: 100%; height: auto; min-height: auto; 
+        padding: 80px 20px; display: block; margin-bottom: 40px;
     }
     
-    .content { width: 100%; }
+    /* Ocultar navegación extra */
+    .nav-trigger, .mobile-arrow { display: none !important; }
 
-    /* 2. OCULTAR NAVEGACIÓN DESKTOP */
-    .nav-trigger { display: none !important; }
-
-    /* 3. AJUSTES DE TEXTO Y UI */
-    .apple-title { font-size: 2.8rem; margin-top: 40px; line-height: 1.1; }
-    .hero-layout { text-align: center; padding: 20px 0; }
-    .hero-actions { flex-direction: column; width: 100%; }
-    .btn-apple-primary, .btn-apple-secondary { width: 100%; justify-content: center; }
+    /* 2. TIPOGRAFÍA AJUSTADA */
+    .apple-title { 
+        font-size: 3.2rem; /* Tamaño grande pero legible */
+        line-height: 1.1; 
+        margin-top: 20px; 
+        letter-spacing: -1.5px;
+    }
     
-    /* Paneles */
-    .apple-glass-pane { padding: 20px; width: 100%; }
-    .about-pane, .stack-pane { flex-direction: column; gap: 30px; padding: 10px; }
-    .about-divider, .stack-divider { width: 100%; height: 1px; margin: 15px 0; }
+    .hero-layout { text-align: left; padding: 0 10px; } /* Alineación izquierda Apple Style */
+    
+    .hero-subtitle { 
+        font-size: 1.1rem; 
+        margin-bottom: 30px; 
+        color: #a1a1a6; /* Gris Apple */
+    }
 
-    /* 4. SECCIÓN PROYECTOS: TRANSFORMACIÓN HORIZONTAL */
+    .hero-actions { 
+        flex-direction: column; width: 100%; gap: 12px;
+    }
+    
+    .btn-apple-primary, .btn-apple-secondary { 
+        width: 100%; justify-content: center; padding: 16px; font-size: 1rem;
+    }
+
+    /* 3. PANELES ESTÉTICOS */
+    .apple-glass-pane { padding: 30px; width: 100%; border-radius: 20px; }
+    .about-pane, .stack-pane { flex-direction: column; gap: 30px; padding: 0; }
+    .about-divider, .stack-divider { width: 100%; height: 1px; margin: 10px 0; opacity: 0.3; }
+
+    /* 4. PROYECTOS HORIZONTALES (SNAP SCROLL) */
     .full-height-content { height: auto; display: block; padding-top: 0; }
-    
-    .mobile-project-wrapper { position: relative; width: 100%; }
-
-    /* Convertir el feed vertical en HORIZONTAL para móvil */
     .project-vertical-feed {
         display: flex;
         flex-direction: row;
         width: 100%;
         height: auto;
         overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        gap: 15px;
-        padding-bottom: 20px;
+        scroll-snap-type: x mandatory; /* Efecto imán lateral */
+        gap: 20px;
+        padding-bottom: 40px; /* Espacio para no cortar la sombra */
+        padding-left: 5px; /* Margen visual */
+        -webkit-overflow-scrolling: touch; /* Scroll suave en iOS */
     }
 
     .project-card-large {
-        min-width: 85vw; /* Tarjeta ancha */
+        min-width: 85vw; /* Tarjeta ocupa casi toda la pantalla */
+        max-width: 85vw;
         flex-direction: column;
         scroll-snap-align: center;
-        padding: 20px;
-        text-align: center;
+        padding: 30px;
+        text-align: left; /* Alineación izquierda más elegante */
         margin-bottom: 0;
+        height: auto;
+        justify-content: flex-start;
+        border-radius: 24px;
+        background: rgba(30, 30, 32, 0.7); /* Fondo un poco más sólido */
     }
 
-    .card-visual { width: 100%; min-height: 150px; margin-bottom: 20px; }
+    .card-visual { 
+        width: 100%; min-height: 180px; margin-bottom: 25px; 
+        background: rgba(0,0,0,0.3); /* Contraste en la imagen */
+    }
+    
     .card-details { width: 100%; }
-    .p-stack { justify-content: center; }
-
-    /* 5. FLECHAS MÓVILES */
-    .mobile-arrow {
-        display: flex;
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 40px; height: 40px;
-        border-radius: 50%;
-        background: rgba(52, 211, 153, 0.9);
-        color: black;
-        border: none;
-        align-items: center; justify-content: center;
-        z-index: 20;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-    }
-    .mobile-arrow.left { left: -10px; }
-    .mobile-arrow.right { right: -10px; }
+    
+    .project-card-large h3 { font-size: 1.8rem; margin-top: 10px; }
+    
+    .p-stack { justify-content: flex-start; } /* Etiquetas alineadas izquierda */
 }
