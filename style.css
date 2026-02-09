@@ -1,17 +1,10 @@
 :root {
-    /* Paleta Premium Apple Dark Mode */
     --bg-main: #000000;
     --bg-secondary: #0c0c0c;
-    
-    /* --- CAMBIO 1: VERDE FOSFORESCENTE (NEÓN) --- */
-    /* Un verde mucho más vibrante y "ácido" */
     --accent-gradient: linear-gradient(135deg, #39FF14 0%, #00c853 100%);
-    --accent-color: #39FF14; /* Verde Neón */
-    
+    --accent-color: #39FF14;
     --text-primary: #ffffff;
-    --text-secondary: #a1a1a6; /* Gris un poco más claro para contraste */
-    
-    /* Vidrio Esmerilado Refinado */
+    --text-secondary: #a1a1a6;
     --glass-bg: rgba(28, 28, 30, 0.65);
     --glass-border: rgba(255, 255, 255, 0.1);
     --glass-blur: blur(25px);
@@ -19,9 +12,7 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     background-color: var(--bg-main);
@@ -37,18 +28,12 @@ body {
     background: radial-gradient(circle at 50% 50%, #111111 0%, #000000 100%);
 }
 
-/* ============ ESCRITORIO (SIN CAMBIOS IMPORTANTES) ============ */
-.slider-container {
-    display: flex; width: 400vw; height: 100vh;
-    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.slide {
-    width: 100vw; height: 100vh;
-    display: flex; justify-content: center; align-items: center; padding: 0 100px;
-}
+/* ============ ESCRITORIO ============ */
+.slider-container { display: flex; width: 400vw; height: 100vh; transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.slide { width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; padding: 0 100px; }
 .content { width: 90%; max-width: 1080px; }
 
-/* Navegación Desktop */
+/* Navegación */
 .nav-trigger { position: fixed; top: 50%; transform: translateY(-50%); z-index: 100; cursor: pointer; display: flex; align-items: center; gap: 15px; padding: 20px; }
 .nav-trigger.prev { left: 20px; }
 .nav-trigger.next { right: 20px; flex-direction: row-reverse; }
@@ -62,13 +47,20 @@ body {
 /* UI Elements */
 .gradient-text { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 10px rgba(57, 255, 20, 0.3); }
 .section-title { font-size: 3.5rem; font-weight: 800; margin-bottom: 50px; letter-spacing: -1px; }
-.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(57, 255, 20, 0.1); color: var(--accent-color); padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 25px; border: 1px solid rgba(57, 255, 20, 0.2); }
-.apple-title { font-size: 5rem; font-weight: 800; line-height: 1.05; letter-spacing: -2px; margin-bottom: 25px; }
-.hero-subtitle { font-size: 1.5rem; color: var(--text-secondary); margin-bottom: 40px; font-weight: 400; line-height: 1.4; }
-.hero-actions { display: flex; gap: 15px; flex-wrap: wrap; }
+
+.hero-actions { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
 .btn-apple-primary { background: var(--accent-color); color: black; padding: 14px 32px; border-radius: 30px; text-decoration: none; font-weight: 700; display: inline-flex; gap: 10px; align-items: center; transition: transform 0.2s; box-shadow: 0 4px 15px rgba(57, 255, 20, 0.3); }
 .btn-apple-secondary { background: rgba(255,255,255,0.1); color: white; padding: 14px 32px; border-radius: 30px; text-decoration: none; font-weight: 600; display: inline-flex; gap: 10px; align-items: center; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.05); }
 .btn-apple-primary:active, .btn-apple-secondary:active { transform: scale(0.96); }
+
+/* Badge Escritorio */
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(57, 255, 20, 0.1); color: var(--accent-color); padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 25px; border: 1px solid rgba(57, 255, 20, 0.2); }
+
+.apple-title { font-size: 5rem; font-weight: 800; line-height: 1.05; letter-spacing: -2px; margin-bottom: 25px; }
+.hero-subtitle { font-size: 1.5rem; color: var(--text-secondary); margin-bottom: 40px; font-weight: 400; line-height: 1.4; }
+
+/* Ocultos en escritorio */
+.scroll-hint, .mobile-only, .nav-arrow { display: none !important; }
 
 /* Paneles Escritorio */
 .apple-glass-pane { background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 24px; padding: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
@@ -86,7 +78,6 @@ body {
 /* Proyectos Escritorio */
 .full-height-content { height: 100vh; padding-top: 60px; display: flex; flex-direction: column; align-items: center; }
 .project-vertical-feed { width: 100%; max-width: 900px; height: 80vh; overflow-y: auto; scroll-snap-type: y mandatory; padding: 20px; scrollbar-width: none; }
-.project-vertical-feed::-webkit-scrollbar { display: none; }
 .project-card-large { display: flex; align-items: center; gap: 40px; min-height: 350px; margin-bottom: 40px; background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: 28px; padding: 40px; scroll-snap-align: center; }
 .card-visual { flex: 0.8; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.03); border-radius: 20px; height: 100%; min-height: 220px; }
 .accent-icon-large { font-size: 4rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 10px var(--accent-color)); }
@@ -103,138 +94,130 @@ body {
 
 
 /* ==========================================================================
-   DISEÑO MÓVIL (CORREGIDO: TARJETAS COMPLETAS Y TÍTULOS FUERTES)
+   DISEÑO MÓVIL (CORREGIDO: SCROLL DESBLOQUEADO)
    ========================================================================== */
 @media (max-width: 900px) {
     
-    /* 1. SCROLL VERTICAL MAGNÉTICO */
     html, body { height: 100vh; overflow: hidden; }
-    body { overflow-y: scroll; scroll-snap-type: y mandatory; }
+    body { overflow-y: scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     .slider-container { display: block; width: 100%; transform: none !important; height: auto; }
+    
     .slide { 
         width: 100vw; height: 100vh; min-height: 100vh; 
-        padding: 80px 20px 30px 20px; 
+        padding: 40px 20px 80px 20px; 
         display: flex; flex-direction: column; justify-content: center; 
-        scroll-snap-align: start; overflow: hidden;
+        scroll-snap-align: start; overflow: hidden; position: relative;
     }
+    .content { height: auto; display: flex; flex-direction: column; justify-content: center; flex: 1; width: 100%; }
     .nav-trigger { display: none !important; }
 
-    /* 2. TIPOGRAFÍA Y UI MÓVIL */
-    .apple-title { font-size: 3rem; margin-top: 0; line-height: 1.1; }
+    /* Textos */
+    .apple-title { font-size: 3rem; margin-top: 0; line-height: 1.1; margin-bottom: 20px; }
     .hero-layout { text-align: left; padding: 0 10px; }
-    .hero-subtitle { font-size: 1rem; margin-bottom: 25px; }
-    .hero-actions { flex-direction: column; width: 100%; gap: 12px; }
-    .btn-apple-primary, .btn-apple-secondary { width: 100%; justify-content: center; padding: 14px; }
-    .section-title { font-size: 2.5rem; margin-bottom: 30px; } /* Títulos de sección más pequeños en móvil */
+    .hero-subtitle { font-size: 1rem; margin-bottom: 15px; } 
+    .hero-badge { margin-bottom: 20px; align-self: flex-start; }
+    .hero-actions { flex-direction: column; width: 100%; gap: 10px; margin-top: 10px; }
+    .btn-apple-primary, .btn-apple-secondary { width: 100%; justify-content: center; padding: 14px; font-size: 1rem; margin: 0; }
+    .section-title { font-size: 2.2rem; margin-bottom: 15px; margin-top: 0; text-align: center; }
 
-    /* =========================================================
-       3. CARRUSELES HORIZONTALES (ARREGLADOS PARA VERSE COMPLETOS)
-       ========================================================= */
-    
-    /* Configuración base de los contenedores de carrusel */
+    /* SIGUE SCROLLEANDO */
+    .mobile-only, .scroll-hint { display: flex !important; }
+    .scroll-hint { 
+        position: absolute; bottom: 50px; left: 0; width: 100%;
+        flex-direction: column; align-items: center; justify-content: center; 
+        opacity: 1; z-index: 50; background: linear-gradient(to top, #000 10%, transparent 100%);
+        padding-bottom: 10px; padding-top: 40px; pointer-events: none;
+    }
+    .scroll-hint span { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-secondary); margin-bottom: 4px; }
+    .scroll-hint p { font-size: 0.9rem; font-weight: 700; color: var(--accent-color); animation: bounceIcon 2s infinite; }
+    @keyframes bounceIcon { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-5px);} 60% {transform: translateY(-3px);} }
+
+    /* --- CONTENEDOR CARRUSEL (DESBLOQUEO SCROLL) --- */
+    .carousel-wrapper {
+        width: 100%;
+        overflow-x: auto; /* Permite scroll */
+        display: flex;
+        /* Asegura que no se corte por el padre */
+        position: relative;
+        z-index: 10;
+    }
+
+    /* FEED HORIZONTAL */
     .apple-glass-pane, 
     .project-vertical-feed {
-        display: flex !important;
-        flex-direction: row !important;
-        overflow-x: auto !important;
-        scroll-snap-type: x mandatory;
+        display: flex !important; 
+        flex-direction: row !important; 
+        flex-wrap: nowrap !important; /* IMPORTANTE */
+        
+        /* Desbloqueo total del scroll */
+        overflow-x: auto !important; 
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory; 
+        
         gap: 20px;
-        padding: 10px 5px 40px 5px !important; /* Espacio inferior extra para que no se corte */
-        width: 100%;
-        max-width: 100%;
-        border: none;
-        background: transparent;
-        box-shadow: none;
-        -webkit-overflow-scrolling: touch;
-        align-items: stretch; /* Importante: estira las tarjetas al mismo alto */
+        /* Padding inferior extra para que la sombra no se corte */
+        padding: 5px 25px 50px 25px !important; 
+        
+        width: 100%; 
+        border: none; background: transparent; box-shadow: none;
+        align-items: center; 
+        
+        /* Gestos táctiles nativos */
+        -webkit-overflow-scrolling: touch; 
+        touch-action: pan-x; 
+        pointer-events: auto;
     }
-    
-    .apple-glass-pane::-webkit-scrollbar,
-    .project-vertical-feed::-webkit-scrollbar { display: none; }
+    .apple-glass-pane::-webkit-scrollbar, .project-vertical-feed::-webkit-scrollbar { display: none; }
 
-    /* --- A. ARREGLO TARJETAS "ABOUT" & "STACK" --- */
-    .about-pane, .stack-pane {
-        display: flex !important; flex-direction: row !important; padding: 0 !important; gap: 20px !important; width: max-content;
-    }
-
-    /* ESTILO DE LAS TARJETAS INDIVIDUALES (Stack y About) */
-    .about-bio, .about-highlights, .stack-column {
-        min-width: 85vw; max-width: 85vw; /* Ancho fijo */
-        background: var(--glass-bg); border: 1px solid var(--glass-border);
-        border-radius: 24px; padding: 30px 25px;
+    /* TARJETAS (ANCHO FIJO PARA FORZAR SCROLL) */
+    .about-bio, .about-highlights, .stack-column, .project-card-large {
+        flex: 0 0 auto; /* NO ENCOGERSE */
+        width: 85vw; 
+        min-width: 85vw; 
+        
+        height: auto !important; 
+        position: relative;
+        
+        background: var(--glass-bg); 
+        border: 1px solid rgba(57, 255, 20, 0.25);
+        border-radius: 24px; padding: 25px; 
         scroll-snap-align: center;
-        display: flex; flex-direction: column;
-        /* CAMBIO CLAVE: Altura automática y mínima suficiente */
-        height: auto; 
-        min-height: 500px; /* Asegura que sean altas para que quepa todo */
-        justify-content: flex-start;
+        
+        display: flex; flex-direction: column; justify-content: flex-start;
+        margin-bottom: 0 !important;
+        overflow: visible !important; 
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
     }
 
-    .about-divider, .stack-divider { display: none; }
-
-    /* --- CAMBIO 2: TÍTULOS DEL STACK MÁS FUERTES --- */
-    .stack-header {
-        font-size: 1.5rem; /* Más grande */
-        font-weight: 800; /* Más negrita */
-        color: white;
-        margin-bottom: 25px;
-        padding-bottom: 15px;
-        border-bottom: 2px solid rgba(57, 255, 20, 0.3); /* Subrayado verde neón */
-        letter-spacing: 0.5px;
+    /* FLECHAS */
+    .about-bio::after, .about-highlights::after, .stack-column::after, .project-card-large::after {
+        content: '\f061'; font-family: "Font Awesome 5 Free"; font-weight: 900;
+        position: absolute; bottom: -35px; right: 20px;
+        color: var(--accent-color); font-size: 1.5rem; opacity: 0.8;
+        animation: sideBounce 1.5s infinite; pointer-events: none;
     }
-    
-    .stack-list li {
-        font-size: 1.1rem; /* Lista un poco más grande */
-        padding: 5px 0;
-    }
+    @keyframes sideBounce { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
 
-
-    /* --- B. ARREGLO TARJETAS "PROYECTOS" --- */
-    .full-height-content { height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: 0; }
-    
+    /* ESTILO PROYECTOS */
+    .full-height-content { padding-top: 0; justify-content: center; }
     .project-card-large {
-        min-width: 85vw; max-width: 85vw;
-        /* CAMBIO CLAVE: Altura automática para que el contenido la defina */
-        height: auto; 
-        min-height: auto; /* Quitamos restricción mínima */
-        flex-direction: column;
-        scroll-snap-align: center;
-        padding: 30px 25px;
-        text-align: left;
-        margin-bottom: 0;
-        border-radius: 24px;
-        background: rgba(30, 30, 32, 0.85);
-        justify-content: flex-start;
-        border: 1px solid rgba(57, 255, 20, 0.15); /* Borde sutil verde */
+        background: rgba(30, 30, 32, 0.95) !important;
+        justify-content: space-between; padding-bottom: 25px;
     }
-
     .card-visual { 
-        width: 100%; 
-        min-height: 180px; /* Altura fija para la imagen/icono */
-        margin-bottom: 25px; 
-        flex: 0 0 auto;
-        background: rgba(0,0,0,0.4);
+        width: 100%; min-height: 140px; height: 140px;
+        flex: 0 0 auto; border-radius: 18px;
+        background: rgba(0,0,0,0.5); margin-bottom: 15px;
     }
-    
-    /* Asegura que los detalles ocupen el espacio necesario */
-    .card-details { 
-        width: 100%; 
-        flex: 1 1 auto; 
-        display: flex; 
-        flex-direction: column; 
-        /* Asegura espacio entre elementos y el botón al final */
-        gap: 15px;
-    }
-    
-    .project-card-large h3 { font-size: 1.8rem; margin-top: 5px; line-height: 1.2; }
-    .project-card-large p { flex-grow: 1; } /* El texto empuja el botón abajo */
-    .p-stack { justify-content: flex-start; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
-    
-    /* Botón de proyectos en móvil */
-    .project-card-large .btn-apple-primary,
-    .project-card-large .btn-apple-secondary {
-        margin-top: auto; /* Empuja el botón al final de la tarjeta */
-        width: 100%;
-        padding: 15px;
-    }
+    .accent-icon-large { font-size: 3rem; }
+    .card-details { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .project-card-large h3 { font-size: 1.6rem; margin: 0; line-height: 1.2; color: white; }
+    .project-card-large p { font-size: 0.95rem; line-height: 1.4; margin: 0; color: #ccc; }
+    .p-stack { justify-content: flex-start; margin: 0; flex-wrap: wrap; gap: 6px; }
+    .project-card-large .btn-apple-primary, .project-card-large .btn-apple-secondary { margin-top: 15px; width: 100%; padding: 14px; font-size: 0.95rem; border-radius: 16px; }
+
+    /* Contenedores */
+    .about-pane, .stack-pane { padding: 0 !important; gap: 15px !important; width: 100%; }
+    .about-divider, .stack-divider { display: none; }
+    .stack-header { font-size: 1.4rem; font-weight: 800; color: white; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid var(--accent-color); }
 }

@@ -172,3 +172,50 @@ function animateParticles() {
 initParticles();
 animateParticles();
 updateUI();
+
+// --- NAVEGACIÓN INTELIGENTE DE CARRUSELES ---
+
+function scrollCarousel(containerId, direction) {
+    const container = document.getElementById(containerId);
+    if (container) {
+        const scrollAmount = window.innerWidth * 0.85; // Mueve casi una tarjeta entera
+        container.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
+    }
+}
+
+function checkScroll(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    // Buscar las flechas dentro del mismo wrapper
+    const wrapper = container.parentElement;
+    const leftArrow = wrapper.querySelector('.nav-arrow.left');
+    const rightArrow = wrapper.querySelector('.nav-arrow.right');
+
+    // Lógica de detección
+    const tolerance = 10; // Pequeño margen de error
+    const isAtStart = container.scrollLeft <= tolerance;
+    const isAtEnd = container.scrollLeft + container.clientWidth >= container.scrollWidth - tolerance;
+
+    // 1. INICIO: Ocultar Izquierda, Mostrar Derecha
+    if (isAtStart) {
+        leftArrow.classList.add('hidden');
+        rightArrow.classList.remove('hidden');
+    }
+    // 2. FINAL: Mostrar Izquierda, Ocultar Derecha
+    else if (isAtEnd) {
+        leftArrow.classList.remove('hidden');
+        rightArrow.classList.add('hidden');
+    }
+    // 3. MEDIO: Mostrar Ambas
+    else {
+        leftArrow.classList.remove('hidden');
+        rightArrow.classList.remove('hidden');
+    }
+}
+
+// Ejecutar al cargar para asegurar el estado inicial
+document.addEventListener("DOMContentLoaded", () => {
+    // Lista de IDs de tus carruseles (asegúrate de ponerles ID en el HTML)
+    ['projectFeed'].forEach(id => checkScroll(id));
+});

@@ -24,33 +24,44 @@
 
     <main class="slider-container" id="scroller">
         
-        <section class="slide active" id="home" data-title="Inicio">
-            <div class="content hero-layout fade-up">
-                <div class="hero-badge">
-                    <span class="pulse-dot"></span> Disponible para proyectos
-                </div>
-                <h1 class="apple-title">Ingeniería & <br><span class="gradient-text">Desarrollo Web.</span></h1>
-                <p class="hero-subtitle">
-                    Soy Joshua Jacome. Especialista en <strong>Python</strong> y arquitecturas escalables. Transformo lógica compleja en experiencias digitales fluidas.
-                </p>
-                
-<div class="hero-actions">
-                    <a href="https://github.com/imTraed" target="_blank" class="btn-apple-primary">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
+        <section class="slide active" id="hero" data-title="Inicio">
+            <div class="content">
+                <h1 class="apple-title fade-up">
+                    Crea. <br>
+                    <span class="gradient-text">Impacta.</span>
+                </h1>
 
-                    <a href="https://www.linkedin.com/in/itraed/" target="_blank" class="btn-apple-secondary">
-                        <i class="fab fa-linkedin-in"></i> LinkedIn
-                    </a>
-                    
-                    <a href="https://www.instagram.com/itraed/" target="_blank" class="btn-apple-secondary">
-                        <i class="fab fa-instagram"></i> Instagram
-                    </a>
-                    
-                    <a href="mailto:joshua1756j@gmail.com" class="btn-apple-secondary">
-                        <i class="fas fa-envelope"></i> Email
-                    </a>
+                <div class="hero-layout fade-up delay-1">
+                    <p class="hero-subtitle">
+                        Desarrollador Full Stack especializado en transformar ideas complejas en experiencias digitales fluidas y escalables.
+                    </p>
+
+                    <div class="hero-badge fade-down">
+                        <i class="fas fa-circle pulse-icon"></i>
+                        <span>Disponible para proyectos</span>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="https://github.com/imTraed" target="_blank" class="btn-apple-primary">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/" target="_blank" class="btn-apple-secondary">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" class="btn-apple-secondary">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </a>
+                        <a href="mailto:tuemail@ejemplo.com" class="btn-apple-secondary">
+                            <i class="fas fa-envelope"></i> Email
+                        </a>
+                    </div>
                 </div>
+
+                <div class="scroll-hint mobile-only fade-up delay-2">
+                    <span>Sigue scrolleando</span>
+                    <p>para ver Sobre Mí <i class="fas fa-chevron-down"></i></p>
+                </div>
+
             </div>
         </section>
 
@@ -59,7 +70,6 @@
                 <h2 class="section-title fade-up">La intersección de <span class="gradient-text">Lógica y Diseño.</span></h2>
                 
                 <div class="apple-glass-pane about-pane fade-up delay-1">
-                    
                     <div class="about-bio">
                         <p class="lead-text">No solo escribo código; diseño sistemas.</p>
                         <p>Mi formación en <strong>Ingeniería</strong> me permite abordar el desarrollo web con una mentalidad analítica. Domino el ecosistema <strong>Python</strong> para crear backends robustos.</p>
@@ -88,7 +98,11 @@
                             </div>
                         </div>
                     </div>
+                </div>
 
+                <div class="scroll-hint mobile-only">
+                    <span>Sigue scrolleando</span>
+                    <p>para ver mi Arsenal <i class="fas fa-chevron-down pulse-icon"></i></p>
                 </div>
             </div>
         </section>
@@ -98,7 +112,6 @@
                 <h2 class="section-title fade-up">Mi arsenal <span class="gradient-text">tecnológico.</span></h2>
                 
                 <div class="apple-glass-pane stack-pane fade-up delay-1">
-                    
                     <div class="stack-column">
                         <h3 class="stack-header"><i class="fas fa-server"></i> Backend Core</h3>
                         <ul class="stack-list">
@@ -127,7 +140,11 @@
                             <li><i class="fas fa-laptop-code"></i> VS Code</li>
                         </ul>
                     </div>
+                </div>
 
+                <div class="scroll-hint mobile-only">
+                    <span>Sigue scrolleando</span>
+                    <p>para ver Proyectos <i class="fas fa-chevron-down pulse-icon"></i></p>
                 </div>
             </div>
         </section>
@@ -136,52 +153,64 @@
             <div class="content full-height-content">
                 <h2 class="section-title fade-up">Proyectos <span class="gradient-text">Selectos.</span></h2>
                 
-                <div class="project-vertical-feed" id="projectFeed">
+                <div class="carousel-wrapper">
                     
-                    <div class="project-card-large glass-effect">
-                        <div class="card-visual">
-                            <i class="fas fa-film accent-icon-large"></i>
-                        </div>
-                        <div class="card-details">
-                            <span class="p-category">Full Stack System</span>
-                            <h3>Tobucks Cinema</h3>
-                            <p>Plataforma integral de recomendación de cine con autenticación y filtrado.</p>
-                            <div class="p-stack">
-                                <span>Python</span><span>Flask</span><span>SQL</span>
+                    <button class="nav-arrow left hidden" onclick="scrollCarousel('projectFeed', -1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <div class="project-vertical-feed" id="projectFeed">
+                        
+                        <div class="project-card-large glass-effect">
+                            <div class="card-visual">
+                                <i class="fas fa-film accent-icon-large"></i>
                             </div>
-                            <button class="btn-apple-primary full-width" onclick="openModal('tobucks')">Ver Detalles</button>
+                            <div class="card-details">
+                                <span class="p-category">Full Stack System</span>
+                                <h3>Tobucks Cinema</h3>
+                                <p>Plataforma integral de recomendación de cine con autenticación y filtrado.</p>
+                                <div class="p-stack">
+                                    <span>Python</span><span>Flask</span><span>SQL</span>
+                                </div>
+                                <button class="btn-apple-primary" onclick="openModal('tobucks')">Ver Detalles</button>
+                            </div>
                         </div>
+
+                        <div class="project-card-large glass-effect">
+                            <div class="card-visual">
+                                <i class="fas fa-route accent-icon-large"></i>
+                            </div>
+                            <div class="card-details">
+                                <span class="p-category">Algoritmos</span>
+                                <h3>Route Optimizer</h3>
+                                <p>Cálculo de rutas críticas logísticas utilizando Dijkstra y grafos.</p>
+                                <div class="p-stack">
+                                    <span>Python</span><span>NetworkX</span>
+                                </div>
+                                <button class="btn-apple-secondary disabled">En Desarrollo</button>
+                            </div>
+                        </div>
+
+                         <div class="project-card-large glass-effect">
+                            <div class="card-visual">
+                                <i class="fas fa-chart-line accent-icon-large"></i>
+                            </div>
+                            <div class="card-details">
+                                <span class="p-category">Data Science</span>
+                                <h3>Finance Dash</h3>
+                                <p>Visualización de datos bursátiles en tiempo real.</p>
+                                <div class="p-stack">
+                                    <span>React</span><span>Pandas</span>
+                                </div>
+                                <button class="btn-apple-secondary disabled">Próximamente</button>
+                            </div>
+                        </div>
+
                     </div>
 
-                    <div class="project-card-large glass-effect">
-                        <div class="card-visual">
-                            <i class="fas fa-route accent-icon-large"></i>
-                        </div>
-                        <div class="card-details">
-                            <span class="p-category">Algoritmos</span>
-                            <h3>Route Optimizer</h3>
-                            <p>Cálculo de rutas críticas logísticas utilizando Dijkstra y grafos.</p>
-                            <div class="p-stack">
-                                <span>Python</span><span>NetworkX</span>
-                            </div>
-                            <button class="btn-apple-secondary full-width disabled">En Desarrollo</button>
-                        </div>
-                    </div>
-
-                     <div class="project-card-large glass-effect">
-                        <div class="card-visual">
-                            <i class="fas fa-chart-line accent-icon-large"></i>
-                        </div>
-                        <div class="card-details">
-                            <span class="p-category">Data Science</span>
-                            <h3>Finance Dash</h3>
-                            <p>Visualización de datos bursátiles en tiempo real.</p>
-                            <div class="p-stack">
-                                <span>React</span><span>Pandas</span>
-                            </div>
-                            <button class="btn-apple-secondary full-width disabled">Próximamente</button>
-                        </div>
-                    </div>
+                    <button class="nav-arrow right" onclick="scrollCarousel('projectFeed', 1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
 
                 </div>
             </div>
