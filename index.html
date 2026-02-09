@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Jacome | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="canvas-bg"></canvas>
+
+    <div class="nav-trigger prev hidden" id="prevBtn" onclick="navigate(-1)">
+        <div class="nav-icon"><i class="fas fa-chevron-left"></i></div>
+        <span class="nav-label" id="prevLabel">Anterior</span>
+    </div>
+
+    <div class="nav-trigger next" id="nextBtn" onclick="navigate(1)">
+        <span class="nav-label" id="nextLabel">Siguiente</span>
+        <div class="nav-icon"><i class="fas fa-chevron-right"></i></div>
+    </div>
+
+    <main class="slider-container" id="scroller">
+        
+        <section class="slide active" id="home" data-title="Inicio">
+            <div class="content hero-layout fade-up">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span> Disponible para proyectos
+                </div>
+                <h1 class="apple-title">Ingeniería & <br><span class="gradient-text">Desarrollo Web.</span></h1>
+                <p class="hero-subtitle">
+                    Soy Joshua Jacome. Especialista en <strong>Python</strong> y arquitecturas escalables. Transformo lógica compleja en experiencias digitales fluidas.
+                </p>
+                
+<div class="hero-actions">
+                    <a href="https://github.com/imTraed" target="_blank" class="btn-apple-primary">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/itraed/" target="_blank" class="btn-apple-secondary">
+                        <i class="fab fa-linkedin-in"></i> LinkedIn
+                    </a>
+                    
+                    <a href="https://www.instagram.com/itraed/" target="_blank" class="btn-apple-secondary">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                    
+                    <a href="mailto:joshua1756j@gmail.com" class="btn-apple-secondary">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="about" data-title="Sobre Mí">
+            <div class="content">
+                <h2 class="section-title fade-up">La intersección de <span class="gradient-text">Lógica y Diseño.</span></h2>
+                
+                <div class="apple-glass-pane about-pane fade-up delay-1">
+                    <div class="about-bio">
+                        <p class="lead-text">No solo escribo código; diseño sistemas.</p>
+                        <p>Mi formación en <strong>Ingeniería</strong> me permite abordar el desarrollo web con una mentalidad analítica. Domino el ecosistema <strong>Python (Flask, NetworkX)</strong> para crear backends robustos que soportan interfaces modernas.</p>
+                        <br>
+                        <p>Me apasiona aplicar algoritmos de optimización matemática a problemas del mundo real.</p>
+                    </div>
+                    <div class="about-divider"></div>
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-brain gradient-icon"></i>
+                            <div>
+                                <h4>Pensamiento Crítico</h4>
+                                <p>Enfoque ingenieril para resolver problemas.</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-layer-group gradient-icon"></i>
+                            <div>
+                                <h4>Full Stack</h4>
+                                <p>Visión completa del ciclo de desarrollo.</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-server gradient-icon"></i>
+                            <div>
+                                <h4>Arquitectura Limpia</h4>
+                                <p>Código escalable y mantenible.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="stack" data-title="Tecnologías">
+            <div class="content">
+                <h2 class="section-title fade-up">Mi arsenal <span class="gradient-text">tecnológico.</span></h2>
+                
+                <div class="apple-glass-pane stack-pane fade-up delay-1">
+                    
+                    <div class="stack-column">
+                        <h3 class="stack-header"><i class="fas fa-server"></i> Backend Core</h3>
+                        <ul class="stack-list">
+                            <li class="featured"><i class="fab fa-python"></i> Python</li>
+                            <li><i class="fas fa-flask"></i> Flask Framework</li>
+                            <li class="added-item"><i class="fas fa-database"></i> SQL & Relational DBs</li>
+                            <li><i class="fas fa-project-diagram"></i> NetworkX (Grafos)</li>
+                        </ul>
+                    </div>
+
+                    <div class="stack-divider"></div>
+
+                    <div class="stack-column">
+                        <h3 class="stack-header"><i class="fas fa-code"></i> Frontend Interface</h3>
+                        <ul class="stack-list">
+                            <li><i class="fab fa-js"></i> JavaScript (ES6+)</li>
+                            <li><i class="fab fa-html5"></i> HTML5 & CSS3</li>
+                            <li><i class="fas fa-mobile-alt"></i> Responsive UI</li>
+                            <li><i class="fas fa-fill-drip"></i> Glassmorphism Design</li>
+                        </ul>
+                    </div>
+
+                    <div class="stack-divider"></div>
+
+                    <div class="stack-column">
+                        <h3 class="stack-header"><i class="fas fa-terminal"></i> DevOps & Tools</h3>
+                        <ul class="stack-list">
+                            <li><i class="fab fa-git-alt"></i> Git & GitHub</li>
+                            <li><i class="fab fa-linux"></i> Linux / Bash Terminal</li>
+                            <li><i class="fas fa-laptop-code"></i> VS Code</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="projects" data-title="Proyectos">
+            <div class="content full-height-content">
+                <h2 class="section-title fade-up">Proyectos <span class="gradient-text">Selectos.</span></h2>
+                
+                <div class="project-vertical-feed" id="projectFeed">
+                    
+                    <div class="project-card-large glass-effect">
+                        <div class="card-visual">
+                            <i class="fas fa-film accent-icon-large"></i>
+                        </div>
+                        <div class="card-details">
+                            <span class="p-category">Full Stack System</span>
+                            <h3>Tobucks Cinema</h3>
+                            <p>Plataforma integral de recomendación de cine. Implementa autenticación segura, gestión de sesiones y algoritmos de filtrado en backend.</p>
+                            <div class="p-stack">
+                                <span>Python</span><span>Flask</span><span>SQL</span><span>Jinja2</span>
+                            </div>
+                            <button class="btn-apple-primary full-width" onclick="openModal('tobucks')">
+                                Ver Detalles <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="project-card-large glass-effect">
+                        <div class="card-visual">
+                            <i class="fas fa-route accent-icon-large"></i>
+                        </div>
+                        <div class="card-details">
+                            <span class="p-category">Algoritmos & Lógica</span>
+                            <h3>Route Optimizer</h3>
+                            <p>Solución logística que utiliza el algoritmo de Dijkstra y NetworkX para calcular rutas críticas y minimizar costes operativos.</p>
+                            <div class="p-stack">
+                                <span>Python</span><span>NetworkX</span><span>Math</span>
+                            </div>
+                            <button class="btn-apple-secondary full-width disabled">En Desarrollo</button>
+                        </div>
+                    </div>
+
+                    <div class="project-card-large glass-effect">
+                        <div class="card-visual">
+                            <i class="fas fa-chart-line accent-icon-large"></i>
+                        </div>
+                        <div class="card-details">
+                            <span class="p-category">Data Science</span>
+                            <h3>Análisis Bursátil</h3>
+                            <p>Dashboard interactivo para la visualización y análisis de datos financieros en tiempo real mediante APIs públicas.</p>
+                            <div class="p-stack">
+                                <span>Pandas</span><span>React</span><span>API</span>
+                            </div>
+                            <button class="btn-apple-secondary full-width disabled">Próximamente</button>
+                        </div>
+                    </div>
+
+                    <div style="height: 50px;"></div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-tobucks" class="modal-overlay">
+        <div class="apple-modal">
+            <button class="close-modal" onclick="closeModal('tobucks')"><i class="fas fa-times"></i></button>
+            <div class="modal-header-content">
+                <h2 class="gradient-text">Tobucks System.</h2>
+                <p class="modal-sub">Plataforma Web Integral</p>
+            </div>
+            <div class="modal-body-content">
+                <p>
+                    Tobucks es más que un catálogo; es un motor de descubrimiento. Diseñé la arquitectura backend para manejar datos complejos de películas y usuarios, asegurando un rendimiento óptimo y seguridad en cada petición.
+                </p>
+                <ul class="apple-features">
+                    <li><i class="fas fa-check-circle gradient-icon"></i> Autenticación de usuarios segura.</li>
+                    <li><i class="fas fa-database gradient-icon"></i> Integración SQL robusta.</li>
+                    <li><i class="fas fa-filter gradient-icon"></i> Lógica de filtrado avanzada en backend.</li>
+                </ul>
+            </div>
+            <div class="modal-footer-action">
+                 <a href="https://tudominio.com" target="_blank" class="btn-apple-primary full-width">
+                    Visitar Sitio Web <i class="fas fa-external-link-alt" style="margin-left: 10px;"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
