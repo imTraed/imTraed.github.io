@@ -1,14 +1,14 @@
 :root {
     /* Paleta Premium Apple Dark Mode */
-    --bg-main: #000000;        /* Negro puro */
-    --bg-secondary: #0c0c0c;   /* Negro sutil para profundidad */
+    --bg-main: #000000;
+    --bg-secondary: #0c0c0c;
     
     /* Gradiente Esmeralda/Menta Premium */
     --accent-gradient: linear-gradient(135deg, #A5F567 0%, #059669 100%);
     --accent-color: #A5F567;
     
     --text-primary: #ffffff;
-    --text-secondary: #86868b; /* Gris Apple clásico */
+    --text-secondary: #86868b;
     
     /* Vidrio Esmerilado Refinado */
     --glass-bg: rgba(28, 28, 30, 0.6);
@@ -21,8 +21,9 @@
 body {
     background-color: var(--bg-main);
     color: var(--text-primary);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; /* Tipografía estilo Apple */
-    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    /* En PC ocultamos el scroll para usar el slider. En móvil lo activaremos abajo. */
+    overflow: hidden; 
     line-height: 1.5;
 }
 
@@ -35,139 +36,75 @@ body {
 
 /* ============ NAVEGACIÓN LIMPIA (ESTILO < >) ============ */
 .nav-trigger {
-    position: fixed; 
-    top: 50%; 
-    transform: translateY(-50%); 
-    z-index: 100;
-    cursor: pointer; 
-    display: flex; 
-    align-items: center; 
-    gap: 15px;
-    padding: 20px;
-    transition: opacity 0.4s ease;
+    position: fixed; top: 50%; transform: translateY(-50%); z-index: 100;
+    cursor: pointer; display: flex; align-items: center; gap: 15px;
+    padding: 20px; transition: opacity 0.4s ease;
 }
-
 .nav-trigger.prev { left: 20px; }
 .nav-trigger.next { right: 20px; flex-direction: row-reverse; }
 
-/* El círculo de cristal que contiene la flecha */
 .nav-icon {
-    width: 50px; 
-    height: 50px;
-    border-radius: 50%; /* Círculo perfecto */
-    background: rgba(255, 255, 255, 0.05); /* Fondo muy sutil */
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(10px);
-    display: flex; 
-    justify-content: center; 
-    align-items: center;
+    width: 50px; height: 50px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-    
-    /* Sombra suave para profundidad */
     box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
+.nav-icon::before, .nav-icon::after { content: none; display: none; }
+.nav-icon i { font-size: 1.2rem; color: var(--text-secondary); transition: 0.3s ease; }
 
-/* Aseguramos que NO haya líneas extrañas (eliminamos estilos antiguos) */
-.nav-icon::before, .nav-icon::after {
-    content: none; 
-    display: none;
-}
-
-/* El icono de la flecha (< o >) */
-.nav-icon i {
-    font-size: 1.2rem; /* Tamaño de la flecha */
-    color: var(--text-secondary); /* Color gris inicial */
-    transition: 0.3s ease;
-}
-
-/* Etiqueta de texto (Anterior/Siguiente) */
 .nav-label {
-    opacity: 0;
-    transform: translateX(-10px);
-    font-weight: 600;
-    font-size: 0.85rem;
-    color: var(--text-primary);
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    opacity: 0; transform: translateX(-10px); font-weight: 600; font-size: 0.85rem;
+    color: var(--text-primary); text-transform: uppercase; letter-spacing: 2px;
     transition: all 0.4s ease;
 }
 .nav-trigger.next .nav-label { transform: translateX(10px); }
 
-/* --- EFECTO HOVER (Al pasar el mouse) --- */
-
-/* 1. El círculo se ilumina y crece un poco */
+/* Hover Effects */
 .nav-trigger:hover .nav-icon {
-    background: var(--accent-color); /* Se pone verde */
-    border-color: var(--accent-color);
-    transform: scale(1.1); /* Crece un 10% */
-    box-shadow: 0 0 20px rgba(52, 211, 153, 0.4); /* Resplandor verde */
+    background: var(--accent-color); border-color: var(--accent-color);
+    transform: scale(1.1); box-shadow: 0 0 20px rgba(52, 211, 153, 0.4);
 }
-
-/* 2. La flecha cambia a color negro para contraste */
-.nav-trigger:hover .nav-icon i {
-    color: #000000; 
-}
-
-/* 3. Aparece el texto */
-.nav-trigger:hover .nav-label {
-    opacity: 1;
-    transform: translateX(0);
-}
-
+.nav-trigger:hover .nav-icon i { color: #000000; }
+.nav-trigger:hover .nav-label { opacity: 1; transform: translateX(0); }
 .hidden { opacity: 0; pointer-events: none; }
 
 
 /* ============ ESTRUCTURA PRINCIPAL ============ */
 .slider-container {
     display: flex; width: 400vw; height: 100vh;
-    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); /* Curva de animación Apple */
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 .slide {
-    width: 100vw; 
-    height: 100vh;
-    display: flex; 
-    justify-content: center; 
-    align-items: center;
-    /* --- CAMBIO AQUÍ --- */
-    /* Añadimos padding lateral para que el contenido no toque los bordes donde están las flechas */
-    padding: 0 100px; 
-    box-sizing: border-box; /* Asegura que el padding no rompa el ancho total */
+    width: 100vw; height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    padding: 0 100px; box-sizing: border-box;
 }
-
 .content { width: 90%; max-width: 1080px; }
 
-/* ============ TIPOGRAFÍA Y UTILIDADES ============ */
-.gradient-text {
-    background: var(--accent-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: inline-block;
-}
 
+/* ============ ESTILOS GENERALES Y UTILIDADES ============ */
+.gradient-text {
+    background: var(--accent-gradient); -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; display: inline-block;
+}
 .section-title {
     font-size: 3.5rem; font-weight: 800; margin-bottom: 50px;
     letter-spacing: -1.5px; line-height: 1.1;
 }
-
 .gradient-icon {
-    background: var(--accent-gradient);
-    -webkit-background-clip: text;
+    background: var(--accent-gradient); -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
-/* ============ SECCIÓN 1: HERO (Sin Tarjetas) ============ */
-.hero-layout {
-    text-align: left;
-    padding: 0 20px;
-}
 
+/* ============ SECCIÓN 1: HERO ============ */
+.hero-layout { text-align: left; padding: 0 20px; }
 .hero-badge {
     display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(52, 211, 153, 0.1);
-    color: var(--accent-color);
-    padding: 6px 14px; border-radius: 20px;
-    font-size: 0.85rem; font-weight: 600; margin-bottom: 25px;
+    background: rgba(52, 211, 153, 0.1); color: var(--accent-color);
+    padding: 6px 14px; border-radius: 20px; font-size: 0.85rem;
+    font-weight: 600; margin-bottom: 25px;
 }
 .pulse-dot {
     width: 8px; height: 8px; background: var(--accent-color);
@@ -179,55 +116,37 @@ body {
     70% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
     100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
 }
-
 .apple-title {
     font-size: 5.5rem; font-weight: 800; line-height: 1.05;
     letter-spacing: -2.5px; margin-bottom: 25px;
 }
-
 .hero-subtitle {
     font-size: 1.35rem; color: var(--text-secondary);
     max-width: 600px; margin-bottom: 40px; font-weight: 400;
 }
 .hero-subtitle strong { color: var(--text-primary); font-weight: 600; }
+.hero-actions { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 10px; }
 
-.hero-actions { 
-    display: flex; 
-    gap: 15px; 
-    flex-wrap: wrap; /* IMPORTANTE: Permite que los botones bajen si no hay espacio */
-    margin-top: 10px;
-}
-
-/* Botones estilo Apple */
-.btn-apple-primary {
+/* Botones */
+.btn-apple-primary, .btn-apple-secondary {
     display: inline-flex; align-items: center; gap: 10px;
-    background: var(--text-primary); color: #000;
-    padding: 14px 32px; border-radius: 30px;
-    font-weight: 600; text-decoration: none; transition: 0.3s;
+    padding: 14px 32px; border-radius: 30px; font-weight: 600;
+    text-decoration: none; transition: 0.3s;
 }
+.btn-apple-primary { background: var(--text-primary); color: #000; }
 .btn-apple-primary:hover { transform: scale(1.03); box-shadow: 0 10px 20px rgba(255,255,255,0.1); }
-
-.btn-apple-secondary {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: rgba(255,255,255,0.1); color: var(--text-primary);
-    padding: 14px 32px; border-radius: 30px;
-    font-weight: 600; text-decoration: none; transition: 0.3s;
-    backdrop-filter: blur(10px);
-}
+.btn-apple-secondary { background: rgba(255,255,255,0.1); color: var(--text-primary); backdrop-filter: blur(10px); }
 .btn-apple-secondary:hover { background: rgba(255,255,255,0.2); }
 
-/* ============ PANELES DE VIDRIO UNIFICADOS (About & Stack) ============ */
+
+/* ============ PANELES DE VIDRIO (About & Stack) ============ */
 .apple-glass-pane {
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    border-radius: 24px;
-    padding: 50px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    background: var(--glass-bg); backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border);
+    border-radius: 24px; padding: 50px; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
 }
 
-/* ABOUT PANE LAYOUT */
+/* About Layout */
 .about-pane { display: flex; gap: 50px; align-items: center; }
 .about-bio { flex: 1.2; }
 .lead-text { font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; color: var(--text-primary); }
@@ -237,29 +156,16 @@ body {
 .about-highlights { flex: 1; display: flex; flex-direction: column; gap: 30px; }
 .highlight-item { display: flex; gap: 20px; align-items: flex-start; }
 .highlight-item i { font-size: 1.8rem; padding-top: 5px; }
-.highlight-item h4 { font-size: 1.1rem; margin-bottom: 5px; }
-.highlight-item p { color: var(--text-secondary); font-size: 0.95rem; }
 
-/* STACK PANE LAYOUT */
+/* Stack Layout */
 .stack-pane { display: flex; justify-content: space-between; padding: 60px; }
 .stack-column { flex: 1; }
 .stack-divider { width: 1px; background: var(--glass-border); margin: 0 40px; }
-.stack-header {
-    font-size: 1.2rem; margin-bottom: 30px; display: flex; align-items: center; gap: 12px;
-    color: var(--text-primary);
-}
-.stack-header i { color: var(--accent-color); }
+.stack-header { font-size: 1.2rem; margin-bottom: 30px; display: flex; align-items: center; gap: 12px; color: var(--text-primary); }
 .stack-list { list-style: none; }
-.stack-list li {
-    display: flex; align-items: center; gap: 12px;
-    margin-bottom: 18px; color: var(--text-secondary);
-    font-weight: 500; font-size: 1.05rem; transition: 0.3s;
-}
-.stack-list li i { font-size: 1.3rem; width: 25px; text-align: center; }
-.stack-list li.featured { color: var(--text-primary); font-weight: 600; }
-.stack-list li.featured i { color: var(--accent-color); }
-.stack-list li.added-item i { color: var(--accent-color); }
+.stack-list li { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--text-secondary); font-weight: 500; font-size: 1.05rem; transition: 0.3s; }
 .stack-list li:hover { color: var(--text-primary); transform: translateX(5px); }
+.stack-list li i { font-size: 1.3rem; width: 25px; text-align: center; }
 
 
 /* ============ ANIMACIONES Y MODAL ============ */
@@ -267,29 +173,11 @@ body {
 .active .fade-up { opacity: 1; transform: translateY(0); }
 .delay-1 { transition-delay: 0.15s; }
 
-.modal-overlay {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.7); backdrop-filter: blur(20px);
-    z-index: 1000; display: none; align-items: center; justify-content: center;
-    opacity: 0; transition: 0.4s;
-}
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(20px); z-index: 1000; display: none; align-items: center; justify-content: center; opacity: 0; transition: 0.4s; }
 .modal-overlay.open { opacity: 1; }
-
-.apple-modal {
-    background: #0a0a0a; border: 1px solid var(--glass-border);
-    width: 90%; max-width: 650px; border-radius: 24px; overflow: hidden;
-    position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.5);
-    transform: scale(0.95); transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
+.apple-modal { background: #0a0a0a; border: 1px solid var(--glass-border); width: 90%; max-width: 650px; border-radius: 24px; overflow: hidden; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.5); transform: scale(0.95); transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
 .modal-overlay.open .apple-modal { transform: scale(1); }
-
-.close-modal {
-    position: absolute; top: 25px; right: 25px; background: rgba(255,255,255,0.1);
-    border: none; width: 36px; height: 36px; border-radius: 50%; color: var(--text-primary);
-    cursor: pointer; transition: 0.3s;
-}
-.close-modal:hover { background: rgba(255,255,255,0.2); }
-
+.close-modal { position: absolute; top: 25px; right: 25px; background: rgba(255,255,255,0.1); border: none; width: 36px; height: 36px; border-radius: 50%; color: var(--text-primary); cursor: pointer; transition: 0.3s; }
 .modal-header-content { padding: 40px 40px 20px; }
 .modal-header-content h2 { font-size: 2.5rem; line-height: 1; }
 .modal-sub { color: var(--text-secondary); font-size: 1.1rem; margin-top: 10px; }
@@ -299,276 +187,111 @@ body {
 .modal-footer-action { padding: 30px 40px; background: #111; border-top: 1px solid var(--glass-border); }
 .full-width { width: 100%; justify-content: center; }
 
-/* Responsive para móviles */
-@media (max-width: 900px) {
-    .apple-title { font-size: 3.5rem; }
-    .hero-subtitle { font-size: 1.1rem; }
-    .hero-layout { text-align: center; }
-    .hero-actions { justify-content: center; }
-    
-    .about-pane, .stack-pane { flex-direction: column; padding: 30px; gap: 30px; }
-    .about-divider, .stack-divider { width: 100%; height: 1px; margin: 10px 0; }
-    
-    .nav-trigger { top: auto; bottom: 20px; }
-    .nav-trigger.prev { left: 20px; }
-    .nav-trigger.next { right: 20px; }
-    .nav-label { display: none; }
+
+/* ============ FORZAR ICONOS A VERDE ============ */
+.stack-list li i, .stack-list li i.fab, .stack-list li i.fas,
+.stack-header i, .highlight-item i, .apple-features li i {
+    color: var(--accent-color) !important;
+    filter: drop-shadow(0 0 8px rgba(165, 245, 103, 0.2));
+}
+.accent-icon-large {
+    background: var(--accent-gradient) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 0 15px rgba(165, 245, 103, 0.3));
 }
 
-/* ============ PROYECTOS VERTICAL FEED (COMPACTO) ============ */
-.full-height-content {
-    height: 100vh;
-    padding-top: 60px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
 
-.project-vertical-feed {
-    width: 100%;
-    max-width: 900px;
-    height: 80vh;
-    overflow-y: auto;
-    scroll-snap-type: y mandatory;
-    padding: 20px;
-    padding-bottom: 100px;
-    scrollbar-width: none; 
-    -ms-overflow-style: none;
-}
+/* ============ PROYECTOS VERTICAL FEED (ESCRITORIO) ============ */
+.full-height-content { height: 100vh; padding-top: 60px; display: flex; flex-direction: column; align-items: center; }
+.project-vertical-feed { width: 100%; max-width: 900px; height: 80vh; overflow-y: auto; scroll-snap-type: y mandatory; padding: 20px; padding-bottom: 100px; scrollbar-width: none; -ms-overflow-style: none; }
 .project-vertical-feed::-webkit-scrollbar { display: none; }
-
-/* Tarjeta Compacta */
 .project-card-large {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    min-height: 300px; /* Altura reducida */
-    margin-bottom: 40px;
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    border-radius: 24px;
-    padding: 30px;
-    scroll-snap-align: center;
-    transition: 0.3s ease;
+    display: flex; align-items: center; gap: 30px; min-height: 300px; margin-bottom: 40px;
+    background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border);
+    border-radius: 24px; padding: 30px; scroll-snap-align: center; transition: 0.3s ease;
 }
+.project-card-large:hover { border-color: var(--accent-color); box-shadow: 0 15px 40px rgba(0,0,0,0.5); transform: scale(1.01); }
+.card-visual { flex: 0.8; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.03); border-radius: 16px; height: 100%; min-height: 200px; }
+.accent-icon-large { font-size: 3.5rem; }
+.card-details { flex: 1.5; display: flex; flex-direction: column; justify-content: center; }
+.project-card-large h3 { font-size: 1.8rem; font-weight: 800; margin: 5px 0 10px 0; color: var(--text-primary); }
+.project-card-large p { font-size: 1rem; color: var(--text-secondary); margin-bottom: 15px; line-height: 1.5; }
+.p-category { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-secondary); font-weight: 600; }
+.p-stack { margin-bottom: 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+.p-stack span { font-size: 0.75rem; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 12px; color: var(--text-secondary); }
 
-.project-card-large:hover {
-    border-color: var(--accent-color);
-    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
-    transform: scale(1.01);
-}
 
-.card-visual {
-    flex: 0.8;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(255,255,255,0.03);
-    border-radius: 16px;
-    height: 100%;
-    min-height: 200px;
-}
-
-.accent-icon-large {
-    font-size: 3.5rem; /* Icono más pequeño */
-    background: var(--accent-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.4));
-}
-
-.card-details {
-    flex: 1.5;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.project-card-large h3 {
-    font-size: 1.8rem;
-    font-weight: 800;
-    margin: 5px 0 10px 0;
-    color: var(--text-primary);
-}
-
-.project-card-large p {
-    font-size: 1rem;
-    color: var(--text-secondary);
-    margin-bottom: 15px;
-    line-height: 1.5;
-}
-
-.p-category {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--text-secondary);
-    font-weight: 600;
-}
-
-.p-stack {
-    margin-bottom: 20px;
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-.p-stack span {
-    font-size: 0.75rem;
-    background: rgba(255,255,255,0.05);
-    padding: 4px 10px;
-    border-radius: 12px;
-    color: var(--text-secondary);
-}
-
-.full-width {
-    width: 100%;
-    padding: 10px 0;
-    font-size: 0.9rem;
-}
-
-/* Responsive Móvil Proyectos */
-@media (max-width: 900px) {
-    .project-card-large {
-        flex-direction: column;
-        text-align: center;
-        padding: 25px;
-        gap: 15px;
-        min-height: auto;
-    }
-    .card-visual {
-        width: 100%;
-        min-height: 120px;
-    }
-    .project-vertical-feed {
-        height: 75vh;
-    }
-}
-
-/* ============ FORZAR TODOS LOS ICONOS A VERDE ============ */
-
-/*
-Esto sobrescribe los colores de marca originales de FontAwesome (ej. el naranja de HTML5, el amarillo de JS)
-y los obliga a usar tu color de acento verde.
-*/
-
-/* 1. Iconos en la lista principal del Tech Stack (Donde salen Python, HTML, Git, etc.) */
-.stack-list li i,
-.stack-list li i.fab, /* Específico para marcas */
-.stack-list li i.fas {
-    color: var(--accent-color) !important;
-    /* Opcional: añade un sutil resplandor verde para más efecto */
-    filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.3));
-}
-
-/* 2. Asegurar que los iconos de los encabezados de sección también sean verdes */
-.stack-header i {
-    color: var(--accent-color) !important;
-}
-
-/* 3. Iconos en la sección "About Me" (Puntos destacados) */
-.highlight-item i.gradient-icon {
-    /* Si usabas gradiente, esto asegura que se aplique bien */
-    background: var(--accent-gradient) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    /* Si prefieres color sólido, descomenta la línea de abajo y borra las 3 de arriba */
-    /* color: var(--accent-color) !important; */
-}
-
-/* 4. Iconos grandes en las tarjetas de proyectos */
-.accent-icon-large {
-    background: var(--accent-gradient) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    filter: drop-shadow(0 0 15px rgba(52, 211, 153, 0.4));
-}
-
-/* ============ CÓDIGO RESPONSIVO (MÓVIL) ============ */
+/* ==========================================================================
+   ARREGLO MÓVIL DEFINITIVO (TRANSFORMA A SCROLL VERTICAL)
+   ========================================================================== */
 @media (max-width: 900px) {
     
-    /* 1. Ajustes Generales de Estructura */
+    /* 1. HABILITAR SCROLL VERTICAL NATURAL */
+    body {
+        overflow-y: auto !important; /* Habilita el scroll */
+        height: auto;
+    }
+
+    /* 2. ROMPER EL SLIDER HORIZONTAL */
+    .slider-container {
+        display: block; /* Deja de ser flex row */
+        width: 100%;
+        height: auto;
+        transform: none !important; /* Anula el movimiento de JS */
+    }
+
+    /* 3. CONVERTIR DIAPOSITIVAS EN SECCIONES APILADAS */
     .slide {
-        padding: 0 20px; /* Menos relleno lateral para ganar espacio */
-        height: 100dvh; /* dvh se adapta mejor a la barra de navegacion del movil */
-    }
-    
-    .content {
         width: 100%;
-        max-width: 100%;
-    }
-
-    /* 2. Ocultar Flechas (Usaremos Swipe con el dedo) */
-    .nav-trigger {
-        display: none !important;
-    }
-
-    /* 3. Ajuste de Textos Gigantes (Hero) */
-    .apple-title {
-        font-size: 2.8rem; /* Reducir de 5.5rem a 2.8rem */
-        letter-spacing: -1px;
-    }
-    
-    .hero-subtitle {
-        font-size: 1rem;
-    }
-
-    /* 4. Paneles de Vidrio (About & Stack) */
-    .apple-glass-pane {
-        padding: 25px; /* Menos padding interno */
-        flex-direction: column; /* Apilar contenido verticalmente */
-        gap: 30px;
-    }
-    
-    .about-pane, .stack-pane {
+        height: auto; /* Altura flexible */
+        min-height: auto;
+        padding: 80px 20px; /* Espacio arriba y abajo */
+        display: flex;
         flex-direction: column;
     }
+
+    /* 4. OCULTAR FLECHAS */
+    .nav-trigger { display: none !important; }
+
+    /* 5. ARREGLAR TIPOGRAFÍA GIGANTE */
+    .apple-title {
+        font-size: 3rem; /* Texto más pequeño */
+        line-height: 1.1;
+        margin-top: 20px;
+    }
+    .section-title { font-size: 2.5rem; text-align: center; }
     
-    .about-divider, .stack-divider {
-        width: 100%;
-        height: 1px; /* Línea horizontal en vez de vertical */
-        margin: 20px 0;
-    }
+    /* 6. HERO: Botones verticales */
+    .hero-layout { text-align: center; padding: 0; }
+    .hero-actions { justify-content: center; width: 100%; }
+    .btn-apple-primary, .btn-apple-secondary { width: 100%; justify-content: center; }
 
-    /* 5. Ajustes del Tech Stack (Columnas) */
-    .stack-pane {
-        padding: 20px;
-    }
+    /* 7. PANELES: Apilar contenido */
+    .apple-glass-pane { padding: 25px; width: 100%; }
+    .about-pane, .stack-pane { flex-direction: column; gap: 30px; padding: 20px; }
+    .about-divider, .stack-divider { width: 100%; height: 1px; margin: 20px 0; }
     
-    /* Hacer que los iconos y texto sean más compactos */
-    .stack-list li {
-        font-size: 0.9rem;
-    }
-
-    /* 6. Feed de Proyectos */
-    .full-height-content {
-        padding-top: 100px; /* Espacio para que el titulo no choque */
-        height: 100dvh;
-    }
-
+    /* 8. PROYECTOS: Lista simple hacia abajo */
+    .full-height-content { height: auto; padding-top: 0; }
     .project-vertical-feed {
-        height: 70vh; /* Dar espacio suficiente */
-        padding-bottom: 150px; /* Espacio extra para scroll */
+        height: auto;
+        overflow: visible;
+        scroll-snap-type: none;
+        padding: 0;
     }
-
     .project-card-large {
-        flex-direction: column; /* Imagen arriba, texto abajo */
+        flex-direction: column;
         padding: 25px;
-        gap: 20px;
-        text-align: center;
         min-height: auto;
+        text-align: center;
     }
-
-    .card-visual {
-        width: 100%;
-        min-height: 140px;
-    }
-
-    .card-details {
-        width: 100%;
-    }
-
-    .p-stack {
-        justify-content: center; /* Centrar etiquetas */
-    }
+    .card-visual { width: 100%; min-height: 150px; margin-bottom: 20px; }
+    .p-stack { justify-content: center; }
+    
+    /* 9. MODAL MÓVIL */
+    .apple-modal { width: 95%; max-height: 80vh; overflow-y: auto; }
+    
+    /* Asegurar que el contenido sea visible sin esperar animación */
+    .fade-up { opacity: 1 !important; transform: none !important; }
 }
