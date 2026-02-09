@@ -2,15 +2,10 @@
     /* Paleta Premium Apple Dark Mode */
     --bg-main: #000000;
     --bg-secondary: #0c0c0c;
-    
-    /* Gradiente Esmeralda/Menta Premium */
-    --accent-gradient: linear-gradient(135deg, #A5F567 0%, #059669 100%);
-    --accent-color: #A5F567;
-    
+    --accent-gradient: linear-gradient(135deg, #34d399 0%, #059669 100%);
+    --accent-color: #34d399;
     --text-primary: #ffffff;
     --text-secondary: #86868b;
-    
-    /* Vidrio Esmerilado Refinado */
     --glass-bg: rgba(28, 28, 30, 0.6);
     --glass-border: rgba(255, 255, 255, 0.08);
     --glass-blur: blur(20px);
@@ -22,8 +17,8 @@ body {
     background-color: var(--bg-main);
     color: var(--text-primary);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    /* En PC ocultamos el scroll para usar el slider. En móvil lo activaremos abajo. */
-    overflow: hidden; 
+    /* IMPORTANTE: overflow-x hidden para evitar scroll lateral indeseado */
+    overflow-x: hidden;
     line-height: 1.5;
 }
 
@@ -34,33 +29,36 @@ body {
     background: radial-gradient(circle at 50% 50%, #111111 0%, #000000 100%);
 }
 
-/* ============ NAVEGACIÓN LIMPIA (ESTILO < >) ============ */
+/* ============ NAVEGACIÓN (FLECHAS) ============ */
 .nav-trigger {
     position: fixed; top: 50%; transform: translateY(-50%); z-index: 100;
     cursor: pointer; display: flex; align-items: center; gap: 15px;
     padding: 20px; transition: opacity 0.4s ease;
 }
+
 .nav-trigger.prev { left: 20px; }
 .nav-trigger.next { right: 20px; flex-direction: row-reverse; }
 
 .nav-icon {
-    width: 50px; height: 50px; border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border);
-    backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center;
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    display: flex; justify-content: center; align-items: center;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
-.nav-icon::before, .nav-icon::after { content: none; display: none; }
+
 .nav-icon i { font-size: 1.2rem; color: var(--text-secondary); transition: 0.3s ease; }
 
 .nav-label {
-    opacity: 0; transform: translateX(-10px); font-weight: 600; font-size: 0.85rem;
-    color: var(--text-primary); text-transform: uppercase; letter-spacing: 2px;
-    transition: all 0.4s ease;
+    opacity: 0; transform: translateX(-10px); font-weight: 600;
+    font-size: 0.85rem; color: var(--text-primary); text-transform: uppercase;
+    letter-spacing: 2px; transition: all 0.4s ease;
 }
 .nav-trigger.next .nav-label { transform: translateX(10px); }
 
-/* Hover Effects */
 .nav-trigger:hover .nav-icon {
     background: var(--accent-color); border-color: var(--accent-color);
     transform: scale(1.1); box-shadow: 0 0 20px rgba(52, 211, 153, 0.4);
@@ -70,42 +68,39 @@ body {
 .hidden { opacity: 0; pointer-events: none; }
 
 
-/* ============ ESTRUCTURA PRINCIPAL ============ */
+/* ============ ESTRUCTURA ESCRITORIO ============ */
 .slider-container {
     display: flex; width: 400vw; height: 100vh;
     transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .slide {
     width: 100vw; height: 100vh;
     display: flex; justify-content: center; align-items: center;
-    padding: 0 100px; box-sizing: border-box;
+    padding: 0 100px; /* Padding lateral escritorio */
 }
+
 .content { width: 90%; max-width: 1080px; }
 
 
-/* ============ ESTILOS GENERALES Y UTILIDADES ============ */
+/* ============ ESTILOS GENERALES (TIPOGRAFÍA Y UI) ============ */
 .gradient-text {
     background: var(--accent-gradient); -webkit-background-clip: text;
     -webkit-text-fill-color: transparent; display: inline-block;
 }
+
 .section-title {
     font-size: 3.5rem; font-weight: 800; margin-bottom: 50px;
     letter-spacing: -1.5px; line-height: 1.1;
 }
-.gradient-icon {
-    background: var(--accent-gradient); -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
 
-
-/* ============ SECCIÓN 1: HERO ============ */
-.hero-layout { text-align: left; padding: 0 20px; }
 .hero-badge {
     display: inline-flex; align-items: center; gap: 8px;
     background: rgba(52, 211, 153, 0.1); color: var(--accent-color);
-    padding: 6px 14px; border-radius: 20px; font-size: 0.85rem;
-    font-weight: 600; margin-bottom: 25px;
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 0.85rem; font-weight: 600; margin-bottom: 25px;
 }
+
 .pulse-dot {
     width: 8px; height: 8px; background: var(--accent-color);
     border-radius: 50%; box-shadow: 0 0 0 rgba(52, 211, 153, 0.4);
@@ -116,16 +111,19 @@ body {
     70% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
     100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
 }
+
 .apple-title {
     font-size: 5.5rem; font-weight: 800; line-height: 1.05;
     letter-spacing: -2.5px; margin-bottom: 25px;
 }
+
 .hero-subtitle {
     font-size: 1.35rem; color: var(--text-secondary);
     max-width: 600px; margin-bottom: 40px; font-weight: 400;
 }
 .hero-subtitle strong { color: var(--text-primary); font-weight: 600; }
-.hero-actions { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 10px; }
+
+.hero-actions { display: flex; gap: 15px; flex-wrap: wrap; }
 
 /* Botones */
 .btn-apple-primary, .btn-apple-secondary {
@@ -134,19 +132,15 @@ body {
     text-decoration: none; transition: 0.3s;
 }
 .btn-apple-primary { background: var(--text-primary); color: #000; }
-.btn-apple-primary:hover { transform: scale(1.03); box-shadow: 0 10px 20px rgba(255,255,255,0.1); }
 .btn-apple-secondary { background: rgba(255,255,255,0.1); color: var(--text-primary); backdrop-filter: blur(10px); }
-.btn-apple-secondary:hover { background: rgba(255,255,255,0.2); }
 
-
-/* ============ PANELES DE VIDRIO (About & Stack) ============ */
+/* Paneles de Vidrio */
 .apple-glass-pane {
     background: var(--glass-bg); backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border);
     border-radius: 24px; padding: 50px; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
 }
 
-/* About Layout */
 .about-pane { display: flex; gap: 50px; align-items: center; }
 .about-bio { flex: 1.2; }
 .lead-text { font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; color: var(--text-primary); }
@@ -155,143 +149,164 @@ body {
 .about-divider { width: 1px; background: var(--glass-border); align-self: stretch; }
 .about-highlights { flex: 1; display: flex; flex-direction: column; gap: 30px; }
 .highlight-item { display: flex; gap: 20px; align-items: flex-start; }
-.highlight-item i { font-size: 1.8rem; padding-top: 5px; }
+.highlight-item i { font-size: 1.8rem; padding-top: 5px; color: var(--accent-color) !important; }
 
-/* Stack Layout */
+/* Tech Stack */
 .stack-pane { display: flex; justify-content: space-between; padding: 60px; }
 .stack-column { flex: 1; }
 .stack-divider { width: 1px; background: var(--glass-border); margin: 0 40px; }
 .stack-header { font-size: 1.2rem; margin-bottom: 30px; display: flex; align-items: center; gap: 12px; color: var(--text-primary); }
+.stack-header i { color: var(--accent-color) !important; }
 .stack-list { list-style: none; }
-.stack-list li { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--text-secondary); font-weight: 500; font-size: 1.05rem; transition: 0.3s; }
-.stack-list li:hover { color: var(--text-primary); transform: translateX(5px); }
-.stack-list li i { font-size: 1.3rem; width: 25px; text-align: center; }
+.stack-list li { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--text-secondary); font-weight: 500; font-size: 1.05rem; }
+.stack-list li i { font-size: 1.3rem; width: 25px; text-align: center; color: var(--accent-color) !important; }
 
-
-/* ============ ANIMACIONES Y MODAL ============ */
-.fade-up { opacity: 0; transform: translateY(40px); transition: 1s cubic-bezier(0.16, 1, 0.3, 1); }
-.active .fade-up { opacity: 1; transform: translateY(0); }
-.delay-1 { transition-delay: 0.15s; }
-
-.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(20px); z-index: 1000; display: none; align-items: center; justify-content: center; opacity: 0; transition: 0.4s; }
-.modal-overlay.open { opacity: 1; }
-.apple-modal { background: #0a0a0a; border: 1px solid var(--glass-border); width: 90%; max-width: 650px; border-radius: 24px; overflow: hidden; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.5); transform: scale(0.95); transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-.modal-overlay.open .apple-modal { transform: scale(1); }
-.close-modal { position: absolute; top: 25px; right: 25px; background: rgba(255,255,255,0.1); border: none; width: 36px; height: 36px; border-radius: 50%; color: var(--text-primary); cursor: pointer; transition: 0.3s; }
-.modal-header-content { padding: 40px 40px 20px; }
-.modal-header-content h2 { font-size: 2.5rem; line-height: 1; }
-.modal-sub { color: var(--text-secondary); font-size: 1.1rem; margin-top: 10px; }
-.modal-body-content { padding: 10px 40px 30px; color: var(--text-secondary); font-size: 1.05rem; }
-.apple-features { list-style: none; margin-top: 25px; }
-.apple-features li { display: flex; gap: 15px; margin-bottom: 15px; align-items: center; color: var(--text-primary); }
-.modal-footer-action { padding: 30px 40px; background: #111; border-top: 1px solid var(--glass-border); }
-.full-width { width: 100%; justify-content: center; }
-
-
-/* ============ FORZAR ICONOS A VERDE ============ */
-.stack-list li i, .stack-list li i.fab, .stack-list li i.fas,
-.stack-header i, .highlight-item i, .apple-features li i {
-    color: var(--accent-color) !important;
-    filter: drop-shadow(0 0 8px rgba(165, 245, 103, 0.2));
-}
-.accent-icon-large {
-    background: var(--accent-gradient) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    filter: drop-shadow(0 0 15px rgba(165, 245, 103, 0.3));
-}
-
-
-/* ============ PROYECTOS VERTICAL FEED (ESCRITORIO) ============ */
+/* Proyectos (Escritorio) */
 .full-height-content { height: 100vh; padding-top: 60px; display: flex; flex-direction: column; align-items: center; }
-.project-vertical-feed { width: 100%; max-width: 900px; height: 80vh; overflow-y: auto; scroll-snap-type: y mandatory; padding: 20px; padding-bottom: 100px; scrollbar-width: none; -ms-overflow-style: none; }
+.project-vertical-feed { width: 100%; max-width: 900px; height: 80vh; overflow-y: auto; scroll-snap-type: y mandatory; padding: 20px; padding-bottom: 100px; scrollbar-width: none; }
 .project-vertical-feed::-webkit-scrollbar { display: none; }
+
 .project-card-large {
     display: flex; align-items: center; gap: 30px; min-height: 300px; margin-bottom: 40px;
     background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border);
     border-radius: 24px; padding: 30px; scroll-snap-align: center; transition: 0.3s ease;
 }
-.project-card-large:hover { border-color: var(--accent-color); box-shadow: 0 15px 40px rgba(0,0,0,0.5); transform: scale(1.01); }
 .card-visual { flex: 0.8; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.03); border-radius: 16px; height: 100%; min-height: 200px; }
-.accent-icon-large { font-size: 3.5rem; }
+.accent-icon-large { font-size: 3.5rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .card-details { flex: 1.5; display: flex; flex-direction: column; justify-content: center; }
 .project-card-large h3 { font-size: 1.8rem; font-weight: 800; margin: 5px 0 10px 0; color: var(--text-primary); }
-.project-card-large p { font-size: 1rem; color: var(--text-secondary); margin-bottom: 15px; line-height: 1.5; }
-.p-category { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-secondary); font-weight: 600; }
 .p-stack { margin-bottom: 20px; display: flex; gap: 8px; flex-wrap: wrap; }
 .p-stack span { font-size: 0.75rem; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 12px; color: var(--text-secondary); }
+.full-width { width: 100%; padding: 10px 0; font-size: 0.9rem; }
+
+/* Animaciones */
+.fade-up { opacity: 0; transform: translateY(40px); transition: 1s cubic-bezier(0.16, 1, 0.3, 1); }
+.active .fade-up { opacity: 1; transform: translateY(0); }
+
+/* Modal */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(20px); z-index: 1000; display: none; align-items: center; justify-content: center; opacity: 0; transition: 0.4s; }
+.modal-overlay.open { opacity: 1; }
+.apple-modal { background: #0a0a0a; border: 1px solid var(--glass-border); width: 90%; max-width: 650px; border-radius: 24px; position: relative; overflow: hidden; }
+.modal-header-content { padding: 40px 40px 20px; }
+.close-modal { position: absolute; top: 25px; right: 25px; background: rgba(255,255,255,0.1); border: none; width: 36px; height: 36px; border-radius: 50%; color: white; cursor: pointer; }
 
 
 /* ==========================================================================
-   ARREGLO MÓVIL DEFINITIVO (TRANSFORMA A SCROLL VERTICAL)
+   ARREGLO MÓVIL DEFINITIVO (SCROLL VERTICAL SIN FLECHAS)
    ========================================================================== */
 @media (max-width: 900px) {
     
-    /* 1. HABILITAR SCROLL VERTICAL NATURAL */
+    /* 1. Desactivamos el "Slider" y permitimos scroll natural */
     body {
-        overflow-y: auto !important; /* Habilita el scroll */
+        overflow-y: auto !important; /* Habilitar scroll */
         height: auto;
     }
 
-    /* 2. ROMPER EL SLIDER HORIZONTAL */
     .slider-container {
-        display: block; /* Deja de ser flex row */
+        display: block; /* Ya no es una fila larga */
         width: 100%;
         height: auto;
-        transform: none !important; /* Anula el movimiento de JS */
+        transform: none !important; /* Anulamos el movimiento JS */
     }
 
-    /* 3. CONVERTIR DIAPOSITIVAS EN SECCIONES APILADAS */
     .slide {
         width: 100%;
-        height: auto; /* Altura flexible */
-        min-height: auto;
-        padding: 80px 20px; /* Espacio arriba y abajo */
-        display: flex;
-        flex-direction: column;
+        height: auto; /* Altura libre */
+        min-height: auto; /* Quitamos altura forzada */
+        padding: 60px 20px;
+        display: block; /* Bloque normal */
+        margin-bottom: 50px;
     }
 
-    /* 4. OCULTAR FLECHAS */
+    /* 2. Ocultamos las flechas porque ahora es scroll vertical */
     .nav-trigger { display: none !important; }
 
-    /* 5. ARREGLAR TIPOGRAFÍA GIGANTE */
+    /* 3. Ajustamos el tamaño del Título Gigante "Ingeniería..." */
     .apple-title {
-        font-size: 3rem; /* Texto más pequeño */
+        font-size: 2.8rem; /* Reducido drásticamente para que quepa */
         line-height: 1.1;
-        margin-top: 20px;
+        word-wrap: break-word; /* Evita que corte palabras */
     }
-    .section-title { font-size: 2.5rem; text-align: center; }
     
-    /* 6. HERO: Botones verticales */
-    .hero-layout { text-align: center; padding: 0; }
-    .hero-actions { justify-content: center; width: 100%; }
-    .btn-apple-primary, .btn-apple-secondary { width: 100%; justify-content: center; }
+    .hero-layout {
+        text-align: center;
+        padding: 40px 0;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
 
-    /* 7. PANELES: Apilar contenido */
-    .apple-glass-pane { padding: 25px; width: 100%; }
-    .about-pane, .stack-pane { flex-direction: column; gap: 30px; padding: 20px; }
-    .about-divider, .stack-divider { width: 100%; height: 1px; margin: 20px 0; }
+    .hero-actions {
+        flex-direction: column; /* Botones uno debajo del otro */
+        width: 100%;
+        gap: 15px;
+    }
     
-    /* 8. PROYECTOS: Lista simple hacia abajo */
-    .full-height-content { height: auto; padding-top: 0; }
+    .btn-apple-primary, .btn-apple-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* 4. Arreglo de los Paneles (About y Stack) */
+    .apple-glass-pane {
+        padding: 25px;
+        width: 100%;
+    }
+    
+    /* Apilar columnas en vez de ponerlas lado a lado */
+    .about-pane, .stack-pane {
+        flex-direction: column; 
+        gap: 30px;
+        padding: 20px;
+    }
+    
+    .about-divider, .stack-divider {
+        width: 100%; height: 1px; margin: 20px 0;
+    }
+
+    /* 5. Arreglo de la Sección de Proyectos (Tarjetas cortadas) */
+    .full-height-content {
+        height: auto;
+        padding-top: 0;
+        display: block;
+    }
+    
     .project-vertical-feed {
         height: auto;
-        overflow: visible;
-        scroll-snap-type: none;
+        overflow: visible; /* Scroll nativo de la página */
+        scroll-snap-type: none; /* Quitamos imán */
         padding: 0;
+        max-width: 100%;
     }
+    
     .project-card-large {
-        flex-direction: column;
-        padding: 25px;
-        min-height: auto;
+        flex-direction: column; /* Imagen arriba, texto abajo */
         text-align: center;
+        padding: 25px;
+        gap: 20px;
+        min-height: auto;
+        margin-bottom: 30px;
     }
-    .card-visual { width: 100%; min-height: 150px; margin-bottom: 20px; }
-    .p-stack { justify-content: center; }
     
-    /* 9. MODAL MÓVIL */
-    .apple-modal { width: 95%; max-height: 80vh; overflow-y: auto; }
+    .card-visual {
+        width: 100%;
+        min-height: 150px;
+    }
     
-    /* Asegurar que el contenido sea visible sin esperar animación */
+    .card-details {
+        width: 100%;
+    }
+    
+    .project-card-large h3 {
+        font-size: 1.5rem;
+    }
+    
+    .p-stack {
+        justify-content: center;
+    }
+
+    /* 6. Asegurar que elementos animados se vean */
     .fade-up { opacity: 1 !important; transform: none !important; }
 }
