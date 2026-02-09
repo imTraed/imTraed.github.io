@@ -483,3 +483,92 @@ y los obliga a usar tu color de acento verde.
     -webkit-text-fill-color: transparent !important;
     filter: drop-shadow(0 0 15px rgba(52, 211, 153, 0.4));
 }
+
+/* ============ CÓDIGO RESPONSIVO (MÓVIL) ============ */
+@media (max-width: 900px) {
+    
+    /* 1. Ajustes Generales de Estructura */
+    .slide {
+        padding: 0 20px; /* Menos relleno lateral para ganar espacio */
+        height: 100dvh; /* dvh se adapta mejor a la barra de navegacion del movil */
+    }
+    
+    .content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* 2. Ocultar Flechas (Usaremos Swipe con el dedo) */
+    .nav-trigger {
+        display: none !important;
+    }
+
+    /* 3. Ajuste de Textos Gigantes (Hero) */
+    .apple-title {
+        font-size: 2.8rem; /* Reducir de 5.5rem a 2.8rem */
+        letter-spacing: -1px;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    /* 4. Paneles de Vidrio (About & Stack) */
+    .apple-glass-pane {
+        padding: 25px; /* Menos padding interno */
+        flex-direction: column; /* Apilar contenido verticalmente */
+        gap: 30px;
+    }
+    
+    .about-pane, .stack-pane {
+        flex-direction: column;
+    }
+    
+    .about-divider, .stack-divider {
+        width: 100%;
+        height: 1px; /* Línea horizontal en vez de vertical */
+        margin: 20px 0;
+    }
+
+    /* 5. Ajustes del Tech Stack (Columnas) */
+    .stack-pane {
+        padding: 20px;
+    }
+    
+    /* Hacer que los iconos y texto sean más compactos */
+    .stack-list li {
+        font-size: 0.9rem;
+    }
+
+    /* 6. Feed de Proyectos */
+    .full-height-content {
+        padding-top: 100px; /* Espacio para que el titulo no choque */
+        height: 100dvh;
+    }
+
+    .project-vertical-feed {
+        height: 70vh; /* Dar espacio suficiente */
+        padding-bottom: 150px; /* Espacio extra para scroll */
+    }
+
+    .project-card-large {
+        flex-direction: column; /* Imagen arriba, texto abajo */
+        padding: 25px;
+        gap: 20px;
+        text-align: center;
+        min-height: auto;
+    }
+
+    .card-visual {
+        width: 100%;
+        min-height: 140px;
+    }
+
+    .card-details {
+        width: 100%;
+    }
+
+    .p-stack {
+        justify-content: center; /* Centrar etiquetas */
+    }
+}

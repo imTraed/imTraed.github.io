@@ -155,3 +155,38 @@ window.addEventListener('resize', () => {
 initParticles();
 animateParticles();
 updateUI();
+
+// --- SOPORTE TÁCTIL (SWIPE PARA MÓVILES) ---
+let touchStartX = 0;
+let touchEndX = 0;
+const minSwipeDistance = 50; // Distancia mínima para considerar un swipe
+
+document.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+}, false);
+
+document.addEventListener('touchend', e => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+}, false);
+
+function handleSwipe() {
+    // Si estás en la sección de proyectos y haces scroll vertical, no cambies de slide
+    if (document.getElementById('projectFeed').contains(document.activeElement) || 
+        (window.innerWidth <= 900 && currentIndex === 3)) { // Asumiendo que index 3 es proyectos
+        // Pequeña lógica para evitar conflictos si estás intentando bajar en proyectos
+        // Pero para simplificar, el swipe horizontal siempre funcionará en las otras secciones
+    }
+
+    const distance = touchEndX - touchStartX;
+
+    if (Math.abs(distance) > minSwipeDistance) {
+        if (distance < 0) {
+            // Swipe Izquierda -> Siguiente Slide
+            navigate(1);
+        } else {
+            // Swipe Derecha -> Slide Anterior
+            navigate(-1);
+        }
+    }
+}
