@@ -1,4 +1,4 @@
-// --- CONFIGURACIÓN ---
+// --- CONFIGURACIÓN PRINCIPAL ---
 const container = document.getElementById('scroller');
 const slides = document.querySelectorAll('.slide');
 const prevBtn = document.getElementById('prevBtn');
@@ -8,89 +8,105 @@ const labels = { prev: document.getElementById('prevLabel'), next: document.getE
 let currentIndex = 0;
 const totalSlides = slides.length;
 
-// Función para detectar si es móvil
+// Función para detectar si es móvil (coincide con tu CSS)
 function isMobile() {
     return window.innerWidth <= 900;
 }
 
+// --- NAVEGACIÓN PRINCIPAL (PÁGINA COMPLETA) ---
 function updateUI() {
-    // ¡IMPORTANTE! Si es móvil, no usamos transformaciones JS
-    // Dejamos que el CSS maneje el diseño vertical
+    // Si es móvil, desactivamos la transformación JS y las flechas de escritorio
     if (isMobile()) {
         container.style.transform = 'none';
         return;
     }
 
-    // Lógica Escritorio
+    // Mueve el contenedor horizontalmente
     container.style.transform = `translateX(-${currentIndex * 100}vw)`;
     
+    // Marca la slide activa
     slides.forEach((slide, index) => {
         if (index === currentIndex) slide.classList.add('active');
         else slide.classList.remove('active');
     });
 
-    if (currentIndex === 0) prevBtn.classList.add('hidden');
-    else {
+    // --- LÓGICA DE FLECHAS ESCRITORIO (OCULTAR/MOSTRAR) ---
+    
+    // 1. Flecha IZQUIERDA (Anterior)
+    if (currentIndex === 0) {
+        prevBtn.classList.add('hidden'); // Ocultar en el inicio
+    } else {
         prevBtn.classList.remove('hidden');
         labels.prev.innerText = slides[currentIndex - 1].getAttribute('data-title');
     }
 
-    if (currentIndex === totalSlides - 1) nextBtn.classList.add('hidden');
-    else {
+    // 2. Flecha DERECHA (Siguiente)
+    if (currentIndex === totalSlides - 1) {
+        nextBtn.classList.add('hidden'); // Ocultar en el final
+    } else {
         nextBtn.classList.remove('hidden');
         labels.next.innerText = slides[currentIndex + 1].getAttribute('data-title');
     }
 }
 
 function navigate(direction) {
-    if (isMobile()) return; // Desactivar navegación horizontal en móvil
+    if (isMobile()) return; // Desactivar navegación por click en móvil
     
     currentIndex += direction;
+    
+    // Límites de seguridad
     if (currentIndex < 0) currentIndex = 0;
     if (currentIndex >= totalSlides) currentIndex = totalSlides - 1;
+    
     updateUI();
 }
 
-// CONTROL DE SCROLL (RUEDA)
+// --- CONTROL DE SCROLL (RUEDA DEL MOUSE) ---
 window.addEventListener('wheel', (e) => {
-    // Si es móvil, permitimos el scroll natural del navegador
-    if (isMobile()) return;
+    if (isMobile()) return; // Scroll natural en móvil
 
-    // Si es escritorio y estamos sobre proyectos, permitimos scroll vertical
+    // Si estamos sobre el feed de proyectos, permitimos scroll vertical/horizontal interno
     const projectFeed = document.getElementById('projectFeed');
     if (projectFeed && projectFeed.contains(e.target)) {
-        e.stopPropagation();
-        return;
+        // Solo detenemos la navegación principal si el feed tiene scroll disponible
+        const isScrollable = projectFeed.scrollHeight > projectFeed.clientHeight || projectFeed.scrollWidth > projectFeed.clientWidth;
+        if (isScrollable) {
+            e.stopPropagation(); 
+            return;
+        }
     }
 
-    // Navegación horizontal escritorio
+    // Navegación entre secciones (slide a slide)
     if (e.deltaY > 0) navigate(1);
     else navigate(-1);
 });
 
-// ESCUCHAR CAMBIO DE TAMAÑO DE PANTALLA
+// --- RESPONSIVE (RESIZE) ---
 window.addEventListener('resize', () => {
-    // Reiniciar canvas de partículas
+    // Ajustar canvas
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     initParticles();
     
-    // Actualizar UI para quitar/poner transformaciones
+    // Ajustar UI
     updateUI();
 });
 
-// --- LÓGICA DE PROYECTOS MÓVIL (FLECHAS) ---
-// Esta función se llama desde los botones HTML en modo móvil
-window.scrollMobileProjects = function(direction) {
-    const feed = document.querySelector('.project-vertical-feed'); // Seleccionamos la clase correcta
-    if (feed) {
-        const scrollAmount = window.innerWidth * 0.85; // Mover casi una pantalla
-        if (direction === 1) feed.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-        else feed.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+// --- FUNCIONES GLOBALES (ACCESIBLES DESDE HTML) ---
+
+// Navegación de carrusel de proyectos (Flechas internas)
+window.scrollCarousel = function(containerId, direction) {
+    const container = document.getElementById(containerId);
+    if (container) {
+        const scrollAmount = isMobile() 
+            ? window.innerWidth * 0.85  // En móvil mueve casi toda la pantalla
+            : 400;                      // En escritorio mueve una tarjeta
+            
+        container.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
     }
 };
 
-// --- MODAL Y OTROS ---
+// Modales
 window.openModal = function(id) {
     const modal = document.getElementById(`modal-${id}`);
     if (modal) {
@@ -107,11 +123,20 @@ window.closeModal = function(id) {
     }
 }
 
+// Cerrar modal al hacer click fuera
 window.onclick = (e) => {
-    if (e.target.classList.contains('modal-overlay')) closeModal('tobucks');
+    if (e.target.classList.contains('modal-overlay')) {
+        const modals = document.querySelectorAll('.modal-overlay');
+        modals.forEach(m => {
+            if(m.style.display === 'flex') {
+                m.classList.remove('open');
+                setTimeout(() => m.style.display = 'none', 400);
+            }
+        });
+    }
 }
 
-// --- PARTÍCULAS ---
+// --- EFECTO DE PARTÍCULAS (FONDO) ---
 const canvas = document.getElementById('canvas-bg');
 const ctx = canvas.getContext('2d');
 let particlesArray;
@@ -123,9 +148,9 @@ class Particle {
     constructor() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2.5; 
-        this.speedX = (Math.random() * 0.3) - 0.15;
-        this.speedY = (Math.random() * 0.3) - 0.15;
+        this.size = Math.random() * 2; 
+        this.speedX = (Math.random() * 0.2) - 0.1;
+        this.speedY = (Math.random() * 0.2) - 0.1;
     }
     update() {
         this.x += this.speedX;
@@ -134,7 +159,8 @@ class Particle {
         if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
     }
     draw() {
-        ctx.fillStyle = 'rgba(52, 211, 153, 0.4)';
+        // COLOR ACTUALIZADO: GRIS CLARO (Titanium Theme)
+        ctx.fillStyle = 'rgba(150, 150, 150, 0.4)'; 
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
@@ -143,7 +169,7 @@ class Particle {
 
 function initParticles() {
     particlesArray = [];
-    const numberOfParticles = (canvas.height * canvas.width) / 18000;
+    const numberOfParticles = (canvas.height * canvas.width) / 20000; // Densidad ajustada
     for (let i = 0; i < numberOfParticles; i++) particlesArray.push(new Particle());
 }
 
@@ -156,9 +182,10 @@ function animateParticles() {
             const dx = particlesArray[i].x - particlesArray[j].x;
             const dy = particlesArray[i].y - particlesArray[j].y;
             const distance = Math.sqrt(dx * dx + dy * dy);
-            if (distance < 120) {
+            if (distance < 100) {
                 ctx.beginPath();
-                ctx.strokeStyle = `rgba(52, 211, 153, ${0.12 - distance/1200})`; 
+                // LÍNEAS ACTUALIZADAS: GRIS SUAVE
+                ctx.strokeStyle = `rgba(150, 150, 150, ${0.1 - distance/1000})`; 
                 ctx.lineWidth = 0.5;
                 ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
                 ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
@@ -169,53 +196,44 @@ function animateParticles() {
     requestAnimationFrame(animateParticles);
 }
 
-initParticles();
-animateParticles();
-updateUI();
-
-// --- NAVEGACIÓN INTELIGENTE DE CARRUSELES ---
-
-function scrollCarousel(containerId, direction) {
-    const container = document.getElementById(containerId);
-    if (container) {
-        const scrollAmount = window.innerWidth * 0.85; // Mueve casi una tarjeta entera
-        container.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
-    }
-}
-
+// --- LÓGICA FLECHAS CARRUSEL INTERNO (PROYECTOS) ---
 function checkScroll(containerId) {
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    // Buscar las flechas dentro del mismo wrapper
+    // Buscar las flechas relativas a este contenedor
     const wrapper = container.parentElement;
     const leftArrow = wrapper.querySelector('.nav-arrow.left');
     const rightArrow = wrapper.querySelector('.nav-arrow.right');
 
-    // Lógica de detección
-    const tolerance = 10; // Pequeño margen de error
+    if(!leftArrow || !rightArrow) return;
+
+    // Tolerancia para detectar el final (a veces los decimales fallan)
+    const tolerance = 5; 
     const isAtStart = container.scrollLeft <= tolerance;
     const isAtEnd = container.scrollLeft + container.clientWidth >= container.scrollWidth - tolerance;
 
-    // 1. INICIO: Ocultar Izquierda, Mostrar Derecha
-    if (isAtStart) {
-        leftArrow.classList.add('hidden');
-        rightArrow.classList.remove('hidden');
-    }
-    // 2. FINAL: Mostrar Izquierda, Ocultar Derecha
-    else if (isAtEnd) {
-        leftArrow.classList.remove('hidden');
-        rightArrow.classList.add('hidden');
-    }
-    // 3. MEDIO: Mostrar Ambas
-    else {
-        leftArrow.classList.remove('hidden');
-        rightArrow.classList.remove('hidden');
-    }
+    // Control Flecha Izquierda
+    if (isAtStart) leftArrow.classList.add('hidden');
+    else leftArrow.classList.remove('hidden');
+
+    // Control Flecha Derecha
+    if (isAtEnd) rightArrow.classList.add('hidden');
+    else rightArrow.classList.remove('hidden');
 }
 
-// Ejecutar al cargar para asegurar el estado inicial
+// INICIALIZACIÓN
+initParticles();
+animateParticles();
+updateUI(); // Esto asegura que las flechas principales se oculten correctamente al cargar
+
+// Event Listeners para carruseles internos
 document.addEventListener("DOMContentLoaded", () => {
-    // Lista de IDs de tus carruseles (asegúrate de ponerles ID en el HTML)
-    ['projectFeed'].forEach(id => checkScroll(id));
+    const projectFeed = document.getElementById('projectFeed');
+    if (projectFeed) {
+        // Chequear flechas al cargar
+        checkScroll('projectFeed');
+        // Chequear flechas cada vez que se hace scroll
+        projectFeed.addEventListener('scroll', () => checkScroll('projectFeed'));
+    }
 });
