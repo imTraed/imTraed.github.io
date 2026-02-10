@@ -80,11 +80,10 @@ body {
 }
 
 /* ==========================================================================
-   DISEÑO ESCRITORIO (BASE) - COMPACTADO PARA 1 PANTALLA
+   DISEÑO ESCRITORIO (BASE)
    ========================================================================== */
 .slider-container { display: flex; width: 400vw; height: 100vh; transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
 
-/* Centrado general */
 .slide { 
     width: 100vw; height: 100vh; 
     display: flex; 
@@ -113,7 +112,6 @@ body {
 .nav-trigger:hover .nav-icon { background: var(--accent-color); border-color: var(--accent-color); box-shadow: 0 0 15px var(--accent-color); }
 .nav-trigger:hover .nav-icon i { color: var(--bg-main); } 
 
-/* Títulos y Textos (Márgenes Reducidos) */
 .apple-title { 
     font-size: 5rem; font-weight: 800; line-height: 1.05; letter-spacing: -2px; 
     margin-bottom: 25px; text-align: center; width: 100%;
@@ -121,7 +119,6 @@ body {
 
 .gradient-text { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-/* REDUJE EL MARGEN INFERIOR A 30PX PARA QUE QUEPA MEJOR */
 .section-title { 
     font-size: 3.5rem; 
     font-weight: 800; 
@@ -134,7 +131,6 @@ body {
 .hero-layout { display: flex; flex-direction: column; align-items: center; width: 100%; }
 .hero-subtitle { font-size: 1.5rem; color: var(--text-secondary); margin-bottom: 40px; font-weight: 400; line-height: 1.4; text-align: center; }
 
-/* Botones Centrados */
 .hero-actions { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px; justify-content: center; width: 100%; }
 
 .btn-apple-primary { 
@@ -146,13 +142,10 @@ body {
 }
 .btn-apple-primary:active, .btn-apple-secondary:active { transform: scale(0.96); }
 
-/* Badge */
 .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--btn-secondary-bg); color: var(--text-primary); padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 25px; border: 1px solid var(--border-color); }
 
-/* Ocultos en escritorio */
 .scroll-hint, .mobile-only, .nav-arrow { display: none !important; }
 
-/* Paneles Escritorio */
 .apple-glass-pane { background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 24px; padding: 50px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
 .about-pane { display: flex; gap: 50px; align-items: center; }
 .about-bio { flex: 1.2; text-align: left; }
@@ -161,7 +154,6 @@ body {
 .highlight-item { display: flex; gap: 20px; }
 .highlight-item i { font-size: 1.8rem; color: var(--text-primary) !important; } 
 
-/* STACK (LENGUAJES) */
 .stack-pane { display: flex; justify-content: space-between; padding: 60px; gap: 40px; text-align: left; }
 .stack-column { flex: 1; }
 .stack-header { font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
@@ -170,25 +162,22 @@ body {
 .stack-list li { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--text-secondary); font-size: 1rem; }
 .stack-list li i { color: var(--text-primary) !important; width: 20px; text-align: center; font-size: 1.1rem; }
 
-/* --- PROYECTOS ESCRITORIO (COMPACTADO) --- */
 .full-height-content { height: 100vh; padding-top: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-
-/* REDUCIDA LA ALTURA DEL FEED PARA QUE NO HAYA SCROLL */
 .project-vertical-feed { width: 100%; max-width: 900px; height: auto; max-height: 75vh; overflow-y: auto; scroll-snap-type: y mandatory; padding: 10px; scrollbar-width: none; }
 
 .project-card-large { 
     display: flex; 
     flex-direction: row; 
     align-items: center; 
-    gap: 40px; /* Gap reducido */
-    min-height: auto; /* Altura libre */
+    gap: 40px; 
+    min-height: auto; 
     height: auto;
     margin-bottom: 20px; 
     background: var(--glass-bg); 
     backdrop-filter: var(--glass-blur); 
     border: 1px solid var(--glass-border); 
     border-radius: 28px; 
-    padding: 35px; /* Padding reducido para compactar */
+    padding: 35px; 
     scroll-snap-align: center; 
     transition: border 0.3s; 
     text-align: left;
@@ -196,13 +185,13 @@ body {
 .project-card-large:hover { border-color: var(--text-primary); } 
 
 .card-visual { 
-    flex: 0 0 35%; /* Ancho reducido de la imagen */
+    flex: 0 0 35%; 
     display: flex; 
     justify-content: center; 
     align-items: center; 
     background: var(--visual-bg); 
     border-radius: 20px; 
-    height: 240px; /* ALTURA REDUCIDA PARA QUE QUEPA TODO */
+    height: 240px; 
 }
 .accent-icon-large { font-size: 4rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: grayscale(100%); } 
 
@@ -217,14 +206,13 @@ body {
 
 .full-width { width: 100%; margin-top: 15px; border: none; cursor: pointer; }
 
-/* Modal */
 .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(10px); }
 .apple-modal { background: var(--bg-main); padding: 40px; border-radius: 20px; width: 90%; max-width: 600px; position: relative; border: 1px solid var(--border-color); box-shadow: 0 20px 50px rgba(0,0,0,0.2); color: var(--text-primary); }
 .close-modal { position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--text-primary); font-size: 1.5rem; cursor: pointer; }
 
 
 /* ==========================================================================
-   DISEÑO MÓVIL (MANTENIENDO TU CONFIGURACIÓN ACTUAL)
+   DISEÑO MÓVIL (CORREGIDO: SCROLL HABILITADO EN AMBOS EJES)
    ========================================================================== */
 @media (max-width: 900px) {
     
@@ -236,7 +224,6 @@ body {
     .content { height: auto; display: flex; flex-direction: column; justify-content: center; flex: 1; width: 100%; align-items: flex-start; text-align: left; }
     .nav-trigger { display: none !important; }
 
-    /* UI */
     .apple-title { font-size: 3rem; margin-top: 0; line-height: 1.1; margin-bottom: 20px; text-align: left; }
     .hero-layout { text-align: left; padding: 0 10px; align-items: flex-start; }
     .hero-subtitle { font-size: 1rem; margin-bottom: 15px; text-align: left; } 
@@ -245,32 +232,42 @@ body {
     .btn-apple-primary, .btn-apple-secondary { width: 100%; justify-content: center; padding: 14px; font-size: 1rem; margin: 0; }
     .section-title { font-size: 2.2rem; margin-bottom: 25px; margin-top: 0; text-align: center; width: 100%; }
 
-    /* Sigue Scrolleando */
     .mobile-only, .scroll-hint { display: flex !important; }
     .scroll-hint { position: absolute; bottom: 35px; left: 0; width: 100%; flex-direction: column; align-items: center; justify-content: center; opacity: 1; z-index: 50; background: var(--scroll-hint-bg); padding-bottom: 10px; padding-top: 40px; pointer-events: none; }
     .scroll-hint span { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-secondary); margin-bottom: 4px; }
     .scroll-hint p { font-size: 0.9rem; font-weight: 700; color: var(--text-primary); animation: bounceIcon 2s infinite; }
-    @keyframes bounceIcon { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-5px);} 60% {transform: translateY(-3px);} }
 
-    /* Carruseles */
     .carousel-wrapper { width: 100%; overflow-x: auto; display: flex; position: relative; z-index: 10; }
-    .apple-glass-pane, .project-vertical-feed { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden; scroll-snap-type: x mandatory; gap: 20px; padding: 5px 25px 110px 25px !important; width: 100%; max-width: 100%; border: none; background: transparent; box-shadow: none; align-items: center; flex: 1; -webkit-overflow-scrolling: touch; touch-action: pan-x; pointer-events: auto; }
-    .apple-glass-pane, .project-vertical-feed { scrollbar-width: none; -ms-overflow-style: none; }
+    
+    /* CAMBIO CLAVE: pan-x pan-y permite scroll en ambos sentidos sin bloqueo */
+    .apple-glass-pane, .project-vertical-feed { 
+        display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; 
+        overflow-x: auto !important; overflow-y: hidden; scroll-snap-type: x mandatory; 
+        gap: 20px; padding: 5px 25px 120px 25px !important; width: 100%; max-width: 100%; 
+        border: none; background: transparent; box-shadow: none; align-items: flex-start; 
+        flex: 1; -webkit-overflow-scrolling: touch; 
+        touch-action: pan-x pan-y !important; 
+        pointer-events: auto; 
+    }
     .apple-glass-pane::-webkit-scrollbar, .project-vertical-feed::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
-    /* Tarjetas */
-    .about-bio, .about-highlights, .stack-column, .project-card-large { flex: 0 0 auto; width: 85vw; min-width: 85vw; height: auto !important; position: relative; background: var(--card-bg-solid); border: 1px solid var(--border-color); border-radius: 24px; padding: 20px; scroll-snap-align: center; display: flex; flex-direction: column; justify-content: flex-start; margin-bottom: 0 !important; overflow: visible !important; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    /* Tarjetas Móvil */
+    .about-bio, .about-highlights, .stack-column, .project-card-large { 
+        flex: 0 0 auto; width: 85vw; min-width: 85vw; height: auto !important; 
+        position: relative; background: var(--card-bg-solid); border: 1px solid var(--border-color); 
+        border-radius: 24px; padding: 25px; scroll-snap-align: center; display: flex; 
+        flex-direction: column; justify-content: flex-start; margin-bottom: 0 !important; 
+        overflow: visible !important; box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+        touch-action: pan-x pan-y !important; 
+    }
 
-    /* Cambios Proyectos Móvil */
-    .card-visual { width: 100%; min-height: auto !important; height: auto !important; background: transparent !important; border: none !important; flex: 0 0 auto; margin-bottom: 10px; padding-left: 0; justify-content: flex-start; display: flex; }
-    .accent-icon-large { font-size: 3rem; } 
-    .project-card-large h3 { font-size: 1.6rem; margin: 0; line-height: 1.2; color: var(--text-primary); }
-    .project-card-large p { font-size: 0.95rem; line-height: 1.4; margin: 0; color: var(--text-secondary); }
-    .p-stack { justify-content: flex-start; margin: 0; flex-wrap: wrap; gap: 6px; margin-bottom: 15px; }
-    .p-stack span { font-size: 0.75rem; padding: 6px 12px; }
-
-    /* Flechas */
-    .about-bio::after, .about-highlights::after, .stack-column::after, .project-card-large::after { font-family: "Font Awesome 5 Free"; font-weight: 900; position: absolute; bottom: -65px; left: 50%; transform: translateX(-50%); color: var(--arrow-color); font-size: 1.5rem; opacity: 0.6; pointer-events: none; }
+    /* --- FLECHAS DINÁMICAS --- */
+    .about-bio::after, .about-highlights::after, .stack-column::after, .project-card-large::after { 
+        font-family: "Font Awesome 5 Free"; font-weight: 900; position: absolute; 
+        top: calc(100% + 25px); left: 50%; transform: translateX(-50%); 
+        color: var(--arrow-color); font-size: 1.5rem; opacity: 0.6; pointer-events: none; 
+    }
+    
     .about-bio:first-child::after, .about-highlights:first-child::after, .stack-column:first-child::after, .project-card-large:first-child::after { content: '\f061'; animation: bounceRight 1.5s infinite; }
     .about-bio:last-child::after, .about-highlights:last-child::after, .stack-column:last-child::after, .project-card-large:last-child::after { content: '\f060'; animation: bounceLeft 1.5s infinite; }
     .about-bio:not(:first-child):not(:last-child):after, .about-highlights:not(:first-child):not(:last-child):after, .stack-column:not(:first-child):not(:last-child):after, .project-card-large:not(:first-child):not(:last-child):after { content: '\f060   \f061'; letter-spacing: 20px; animation: pulseArrows 2s infinite; }
@@ -279,22 +276,75 @@ body {
     @keyframes bounceLeft { 0%, 100% { transform: translateX(-50%) translateX(0); } 50% { transform: translateX(-50%) translateX(-8px); } }
     @keyframes pulseArrows { 0%, 100% { opacity: 0.4; transform: translateX(-50%) scale(1); } 50% { opacity: 0.8; transform: translateX(-50%) scale(1.2); } }
 
+    /* Estilos Proyectos Móvil */
+    .card-visual { width: 100%; min-height: auto !important; height: auto !important; background: transparent !important; border: none !important; flex: 0 0 auto; margin-bottom: 10px; padding-left: 0; justify-content: flex-start; display: flex; }
+    .accent-icon-large { font-size: 3rem; } 
+    .project-card-large h3 { font-size: 1.6rem; margin: 0; line-height: 1.2; color: var(--text-primary); }
+    .project-card-large p { font-size: 0.95rem; line-height: 1.4; margin: 0; color: var(--text-secondary); }
+    .p-stack { justify-content: flex-start; margin: 0; flex-wrap: wrap; gap: 6px; margin-bottom: 15px; }
+    .p-stack span { font-size: 0.75rem; padding: 6px 12px; }
+
     .project-card-large { justify-content: space-between; padding-bottom: 25px; }
     .project-card-large .btn-apple-primary, .project-card-large .btn-apple-secondary { margin-top: 15px; width: 100%; padding: 14px; font-size: 0.95rem; border-radius: 16px; }
     
     .about-pane, .stack-pane { padding: 0 !important; gap: 15px !important; width: 100%; }
-    .about-divider, .stack-divider { display: none; }
     .stack-header { font-size: 1.4rem; font-weight: 800; color: var(--text-primary); margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid var(--text-primary); }
 }
 
-/* Badge */
-.hero-badge { background: rgba(57, 255, 20, 0.15) !important; border: 1px solid rgba(57, 255, 20, 0.4) !important; color: var(--text-primary) !important; box-shadow: 0 0 15px rgba(57, 255, 20, 0.15) !important; }
-.hero-badge i { color: #39FF14 !important; text-shadow: 0 0 8px rgba(57, 255, 20, 0.8); margin-right: 6px; }
+/* Badge y Utilidades */
+/* =========================================
+   BADGE OPEN TO WORK (CON ANIMACIÓN)
+   ========================================= */
 
-/* --- CLASE DE UTILIDAD PARA OCULTAR FLECHAS --- */
+/* 1. Definimos la animación de parpadeo suave */
+@keyframes pulseGreen {
+    0% {
+        opacity: 1;
+        text-shadow: 0 0 10px rgba(57, 255, 20, 1); /* Brillo intenso */
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        text-shadow: 0 0 2px rgba(57, 255, 20, 0.2); /* Brillo bajo */
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        text-shadow: 0 0 10px rgba(57, 255, 20, 1); /* Vuelta a intenso */
+        transform: scale(1);
+    }
+}
+
+/* 2. Estilos del contenedor del Badge */
+.hero-badge {
+    background: rgba(57, 255, 20, 0.1) !important;
+    border: 1px solid rgba(57, 255, 20, 0.3) !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.05) !important;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none; /* Por si es un link */
+}
+
+/* 3. Aplicamos la animación SOLO al punto (icono <i>) */
+.hero-badge i {
+    color: #39FF14 !important; /* Verde Neón */
+    margin-right: 6px;
+    /* Aquí activamos la animación: dura 2 segundos y se repite infinito */
+    animation: pulseGreen 2s infinite ease-in-out;
+}
+
+/* --- CLASE DE UTILIDAD (NO TOCAR) --- */
 .hidden {
     opacity: 0 !important;
-    pointer-events: none !important; /* Evita que le des click si no se ve */
+    pointer-events: none !important;
     cursor: default;
     transition: opacity 0.3s ease;
 }
+

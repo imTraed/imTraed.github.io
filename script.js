@@ -136,7 +136,7 @@ window.onclick = (e) => {
     }
 }
 
-// --- EFECTO DE PARTÍCULAS (FONDO) ---
+// --- EFECTO DE PARTÍCULAS SUTIL (FONDO GRIS) ---
 const canvas = document.getElementById('canvas-bg');
 const ctx = canvas.getContext('2d');
 let particlesArray;
@@ -148,9 +148,9 @@ class Particle {
     constructor() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2; 
-        this.speedX = (Math.random() * 0.2) - 0.1;
-        this.speedY = (Math.random() * 0.2) - 0.1;
+        this.size = (Math.random() * 2) + 1; 
+        this.speedX = (Math.random() * 0.4) - 0.2; 
+        this.speedY = (Math.random() * 0.4) - 0.2; 
     }
     update() {
         this.x += this.speedX;
@@ -159,17 +159,17 @@ class Particle {
         if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
     }
     draw() {
-        // COLOR ACTUALIZADO: GRIS CLARO (Titanium Theme)
-        ctx.fillStyle = 'rgba(150, 150, 150, 0.4)'; 
+        // NODOS: Círculos GRISES muy sutiles (30% opacidad)
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(160, 160, 160, 0.3)'; 
         ctx.fill();
     }
 }
 
 function initParticles() {
     particlesArray = [];
-    const numberOfParticles = (canvas.height * canvas.width) / 20000; // Densidad ajustada
+    const numberOfParticles = (canvas.height * canvas.width) / 15000; 
     for (let i = 0; i < numberOfParticles; i++) particlesArray.push(new Particle());
 }
 
@@ -182,11 +182,13 @@ function animateParticles() {
             const dx = particlesArray[i].x - particlesArray[j].x;
             const dy = particlesArray[i].y - particlesArray[j].y;
             const distance = Math.sqrt(dx * dx + dy * dy);
-            if (distance < 100) {
+            
+            // CONEXIONES: Líneas GRISES apenas perceptibles
+            if (distance < 120) {
                 ctx.beginPath();
-                // LÍNEAS ACTUALIZADAS: GRIS SUAVE
-                ctx.strokeStyle = `rgba(150, 150, 150, ${0.1 - distance/1000})`; 
-                ctx.lineWidth = 0.5;
+                // Opacidad base muy baja (0.08) que se desvanece
+                ctx.strokeStyle = `rgba(160, 160, 160, ${0.08 - distance/1500})`; 
+                ctx.lineWidth = 0.3; // Línea muy fina
                 ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
                 ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
                 ctx.stroke();
@@ -201,23 +203,19 @@ function checkScroll(containerId) {
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    // Buscar las flechas relativas a este contenedor
     const wrapper = container.parentElement;
     const leftArrow = wrapper.querySelector('.nav-arrow.left');
     const rightArrow = wrapper.querySelector('.nav-arrow.right');
 
     if(!leftArrow || !rightArrow) return;
 
-    // Tolerancia para detectar el final (a veces los decimales fallan)
     const tolerance = 5; 
     const isAtStart = container.scrollLeft <= tolerance;
     const isAtEnd = container.scrollLeft + container.clientWidth >= container.scrollWidth - tolerance;
 
-    // Control Flecha Izquierda
     if (isAtStart) leftArrow.classList.add('hidden');
     else leftArrow.classList.remove('hidden');
 
-    // Control Flecha Derecha
     if (isAtEnd) rightArrow.classList.add('hidden');
     else rightArrow.classList.remove('hidden');
 }
@@ -225,15 +223,12 @@ function checkScroll(containerId) {
 // INICIALIZACIÓN
 initParticles();
 animateParticles();
-updateUI(); // Esto asegura que las flechas principales se oculten correctamente al cargar
+updateUI();
 
-// Event Listeners para carruseles internos
 document.addEventListener("DOMContentLoaded", () => {
     const projectFeed = document.getElementById('projectFeed');
     if (projectFeed) {
-        // Chequear flechas al cargar
         checkScroll('projectFeed');
-        // Chequear flechas cada vez que se hace scroll
         projectFeed.addEventListener('scroll', () => checkScroll('projectFeed'));
     }
 });
