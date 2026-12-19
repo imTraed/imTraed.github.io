@@ -660,7 +660,10 @@ function poolMove(e) {
       const a = tablePoint(pull), b = tablePoint(e);
       if (a && b) aimAngle = Math.atan2(a.z - b.z, a.x - b.x);
     }
-    power = THREE.MathUtils.clamp((len - 12) / (Math.min(innerWidth, innerHeight) * .34), 0, 1); renderPower();
+    // zona muerta: los primeros ~45 px solo apuntan; la fuerza empieza a contar después.
+    // Volver el dedo al punto de inicio deja la fuerza a 0 (se cancela el tiro).
+    const dead = pull.mouse ? 12 : 45;
+    power = THREE.MathUtils.clamp((len - dead) / (Math.min(innerWidth, innerHeight) * .34), 0, 1); renderPower();
     return;
   }
   if (e.pointerType === 'mouse') { const p = tablePoint(e); if (p && Math.hypot(p.x - c.x, p.z - c.z) > RADIUS) aimAngle = Math.atan2(p.z - c.z, p.x - c.x); }
@@ -668,8 +671,9 @@ function poolMove(e) {
 function poolRelease(cancel) {
   dragCue = false;
   if (!pull) return;
+  const min = pull.mouse ? .05 : .1;                     // en táctil hace falta un arrastre claro para tirar
   pull = null;
-  if (!cancel && power >= .05) shoot(); else { power = 0; renderPower(); }
+  if (!cancel && power >= min) shoot(); else { power = 0; renderPower(); }
 }
 function shoot(p = power) {
   if (!myTurn() || p < .04) return;
@@ -759,7 +763,7 @@ function renderHUD() {
     $('#pool-hint').textContent = game.over ? T('Press "NEW GAME" for a rematch.', 'Pulsa "NUEVA PARTIDA" para la revancha.')
       : !myTurn() ? (game.busy ? '' : T(`${game.names[game.turn]}'s turn…`, `Turno de ${game.names[game.turn]}…`))
       : game.inHand ? T('Ball in hand: drag the cue ball anywhere. Then shoot.', 'Bola en mano: arrastra la blanca a donde quieras. Luego tira.')
-      : touch ? T('Pull back like a slingshot and let go: further means harder.', 'Arrastra hacia atrás como un tirachinas y suelta: más lejos, más fuerte.') : T('Aim with the mouse. Click and drag to charge power; release to shoot.', 'Apunta con el ratón. Haz clic y arrastra para cargar la fuerza; suelta para tirar.');
+      : touch ? T('Drag a little to aim. Pull further back to add power and let go. Back to start = cancel.', 'Arrastra un poco para apuntar. Tira más hacia atrás para dar fuerza y suelta. Volver al inicio = cancelar.') : T('Aim with the mouse. Click and drag to charge power; release to shoot.', 'Apunta con el ratón. Haz clic y arrastra para cargar la fuerza; suelta para tirar.');
     $('#power').classList.toggle('off', !myTurn());
   }
   if (game.msg.at !== lastMsg) {
@@ -992,6 +996,10 @@ function frame(now) {
   sceneDirty = false; lastT = now;
 }
 
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, {passive: false});
+let lastTouchEnd = 0;
+document.addEventListener('touchend', e => { const n = Date.now(); if (n - lastTouchEnd < 320 && !e.target.closest('a,button,input,textarea')) e.preventDefault(); lastTouchEnd = n; }, {passive: false});
 let resizeTimer;
 addEventListener('resize', () => {
   fitView(); labelEls.forEach(l => { l.w = 0; }); gap = null;

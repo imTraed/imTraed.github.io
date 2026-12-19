@@ -374,3 +374,6 @@ body:not(.failed) .grain{display:none}
 .swipe.used{opacity:.85}
 @keyframes nudge-l{50%{transform:translateX(-5px)}}
 @keyframes nudge-r{50%{transform:translateX(5px)}}
+
+/* sin zoom con los dedos ni doble toque */
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
