@@ -408,3 +408,6 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 /* panel: volver a donde estabas */
 .p-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 16px;padding:8px 12px;background:var(--ink);color:var(--paper);font:700 11px/1 var(--sans);letter-spacing:.1em;border:0;cursor:pointer;box-shadow:3px 3px 0 var(--accent)}
 .p-back:hover{background:var(--accent);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+
+/* iconos de proyectos: sin caja ni fondo, solo el dibujo */
+.proj canvas,.row canvas,.proj-head canvas{background:none!important;border:0!important;box-shadow:none!important;border-image:none!important}

@@ -67,9 +67,7 @@
   }
   window.drawSketch = (c, kind, w, h) => {
     seed = 7 + kind.length * 31;
-    c.fillStyle = '#f4f0e6'; c.fillRect(0, 0, w, h);
-    c.fillStyle = 'rgba(17,17,17,.16)';
-    for (let i = 0; i < w * h / 260; i++) c.fillRect(rnd() * w, rnd() * h, rnd() < .9 ? 1 : 2, 1);
+    c.clearRect(0, 0, w, h);   // sin fondo: el dibujo va directo sobre el papel del panel
     c.strokeStyle = c.fillStyle = '#111'; c.lineCap = c.lineJoin = 'round'; c.lineWidth = Math.max(2, w / 55);
     const s = Math.min(w, h) * .8; icon(c, kind, (w - s) / 2, (h - s) / 2, s);
   };
