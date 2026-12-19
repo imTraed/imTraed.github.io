@@ -27,7 +27,7 @@ window.PORTFOLIO = {
     body: [
       T('I build software that saves people real time: web apps, AI-powered products, process automation (RPA) and tools for the field. From a GPS copilot for off-road racing to a robot that downloads a company\'s entire accounting system on its own.', 'Hago software que le ahorra tiempo real a la gente: apps web, productos con IA, automatización de procesos (RPA) y herramientas para el campo. Desde un copiloto GPS para rally hasta un robot que descarga solo todo el sistema contable de una empresa.'),
       T('Through devIA, my software and AI agency, I deliver projects for real clients: automation robots, digital menus, prospecting tools and websites.', 'Con devIA, mi agencia de software e IA, entrego proyectos a clientes reales: robots de automatización, menús digitales, herramientas de prospección y webs.'),
-      T('I also enjoy low-level work, like reverse-engineering an abandoned diagnostic tablet to bring it back to life.', 'También me gusta lo de bajo nivel, como hacer ingeniería inversa a una tablet de diagnóstico abandonada para devolverle la vida.'),
+      T('I also enjoy low-level work, like reverse-engineering a diagnostic tablet whose manufacturer cut off updates, until every function worked again.', 'También me gusta lo de bajo nivel, como hacer ingeniería inversa a una tablet de diagnóstico a la que el fabricante le quitó las actualizaciones, hasta que todas sus funciones volvieron a funcionar.'),
     ],
     stack: [
       [T('Backend, data & AI', 'Backend, datos e IA'), ['Python', 'Flask', 'SQLAlchemy', 'PostgreSQL', 'SQLite', 'LLMs (Groq, Llama)', 'YOLO', 'OpenCV']],
