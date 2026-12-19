@@ -17,7 +17,8 @@ const mobile = matchMedia('(max-width:760px)').matches;
 const touch = matchMedia('(pointer:coarse)').matches;
 const lowEnd = mobile || touch || (navigator.hardwareConcurrency || 8) <= 4;
 let quality = lowEnd ? Math.min(devicePixelRatio, 1.3) : Math.min(devicePixelRatio, 1.35);
-const MIN_QUALITY = .55;
+// nunca por debajo de esto: más bajo el dibujo deja de reconocerse
+const MIN_QUALITY = touch ? .9 : .7;
 let renderer;
 try { renderer = new THREE.WebGLRenderer({antialias: false, powerPreference: 'high-performance', stencil: false}); }
 catch (e) { window.portfolioFailure(); throw e; }
@@ -312,7 +313,7 @@ function buildDesk() {
   for (let i = 0; i < 3; i++) { const p = ball(.03, .97, -.85, 1.05 + i * .09, .15, g); p.castShadow = false; p.userData.keep = true; steam.push(p); }
   // el celular: vibra con un "BEP BEP" y al tocarlo abre una notificación (contacto)
   phone = new THREE.Group(); phone.position.set(.78, .855, .12); phone.rotation.y = -.35; g.add(phone);
-  phone.userData.item = 'phone'; phone.userData.tip = ['☎', T('1 NEW MESSAGE', '1 MENSAJE NUEVO'), T('Someone is texting you. Click to read it.', 'Te están escribiendo. Clic para leerlo.')];
+  phone.userData.item = 'phone'; phone.userData.tip = ['SMS', T('1 NEW MESSAGE', '1 MENSAJE NUEVO'), T('Someone is texting you. Click to read it.', 'Te están escribiendo. Clic para leerlo.')];
   box(.11, .015, .2, .04, 0, 0, 0, phone, .012);
   const pscr = canvasTex(128, 232, (c, w, h) => {
     c.fillStyle = '#f4f0e6'; c.fillRect(0, 0, w, h); c.fillStyle = '#00ff00';
@@ -383,7 +384,7 @@ function buildTrophies() {
 
   P.achievements.slice(0, 3).forEach((a, i) => {
     const fr = new THREE.Group(); fr.position.set((i - (Math.min(P.achievements.length, 3) - 1) / 2) * .55, 1.08, -.06); fr.rotation.x = -.1; g.add(fr);   // en la repisa del medio
-    fr.userData.item = 'logro:' + i; fr.userData.tip = ['★', a.title.toUpperCase(), T('Click to see the certificate.', 'Clic para ver el certificado.')];
+    fr.userData.item = 'logro:' + i; fr.userData.tip = ['★︎', a.title.toUpperCase(), T('Click to see the certificate.', 'Clic para ver el certificado.')];
     const frame = box(.48, .36, .03, .5, 0, 0, 0, fr); frame.material = RED; frame.userData.keep = true;   // marco de color (se pinta verde)
     const t = canvasTex(512, 380, (c, w, h) => {
       c.fillStyle = '#f4f0e6'; c.fillRect(0, 0, w, h); c.fillStyle = '#00ff00'; c.textAlign = 'center';
@@ -570,7 +571,13 @@ function go(zone) {
   $('#hint').textContent = (T({overview: 'DRAG TO LOOK · CLICK AN OBJECT', pool: 'ESC TO EXIT', desk: 'CLICK THE SCREEN', gallery: 'CLICK A PROJECT', quad: 'CLICK THE CERTIFICATE'}, {overview: 'ARRASTRA PARA MIRAR · CLIC EN UN OBJETO', pool: 'ESC PARA SALIR', desk: 'CLIC EN LA PANTALLA', gallery: 'CLIC EN UN PROYECTO', quad: 'CLIC EN EL CERTIFICADO'})[zone]) || T('ESC TO GO BACK', 'ESC PARA VOLVER');
   document.body.classList.toggle('aiming', zone === 'pool');
   document.body.classList.toggle('pooling', zone === 'pool');
-  if (zone === 'pool') { hudKey = ''; lastMsg = 0; }
+  document.body.classList.toggle('walling', zone === 'gallery'); swipeUI();
+  if (zone === 'pool') {
+    hudKey = ''; lastMsg = 0; gap = null;
+    // el perro saluda al entrar a la partida
+    game.say(T('WOOF WOOF!', '¡GUAU GUAU!'), game.over ? T('Rematch? Press "NEW GAME".', '¿Revancha? Pulsa "NUEVA PARTIDA".') : T('The dog is ready to play.', 'El perro está listo para jugar.'));
+    const pl = $('#pl1'); pl.classList.remove('bark'); pl.offsetWidth; pl.classList.add('bark');
+  }
   ink.uniforms.lineK.value = zone === 'pool' ? .7 : 1;
 }
 
@@ -641,7 +648,7 @@ function poolDown(e) {
   const p = tablePoint(e); if (!p) return;
   const c = game.ball(0);
   if (game.inHand && Math.hypot(p.x - c.x, p.z - c.z) < RADIUS * 3.2) { dragCue = true; return; }
-  pull = {x: e.clientX, y: e.clientY, mouse: e.pointerType === 'mouse'};
+  pull = {x: e.clientX, y: e.clientY, clientX: e.clientX, clientY: e.clientY, mouse: e.pointerType === 'mouse'};
 }
 function poolMove(e) {
   if (!myTurn()) return;
@@ -671,7 +678,7 @@ function shoot(p = power) {
 }
 
 canvas.addEventListener('pointerdown', e => {
-  down = {x: e.clientX, y: e.clientY, yaw, pitch}; dragging = false; canvas.setPointerCapture(e.pointerId);
+  down = {x: e.clientX, y: e.clientY, yaw, pitch}; dragging = false; try { canvas.setPointerCapture(e.pointerId); } catch {}
   if (state === 'pool') poolDown(e);
 });
 canvas.addEventListener('pointermove', e => {
@@ -684,6 +691,7 @@ canvas.addEventListener('pointermove', e => {
       const lim = state === 'overview' ? (portrait ? 1.15 : .75) : state === 'gallery' && portrait ? .4 : .22;
       yaw = THREE.MathUtils.clamp(down.yaw - dx * .004, -lim, lim);
       pitch = THREE.MathUtils.clamp(down.pitch + dy * .003, -.25, .3);
+      if (state === 'gallery') swipeUI();
     }
   } else if (e.pointerType === 'mouse') pendingHover = e;
 });
@@ -721,15 +729,19 @@ addEventListener('keyup', e => {
   if (e.key === ' ' && charging) { charging = 0; shoot(); }
 });
 
+/* ── barra "desliza" de la pared de proyectos (móvil): posición y flechas de hasta dónde queda ── */
+const swipeEl = $('#swipe');
+function swipeUI() {
+  const k = THREE.MathUtils.clamp(yaw / .4, -1, 1);                // -1 izquierda del todo, 1 derecha del todo
+  swipeEl.style.setProperty('--k', ((k + 1) / 2).toFixed(3));
+  swipeEl.classList.toggle('at-l', k < -.95); swipeEl.classList.toggle('at-r', k > .95);
+  if (Math.abs(k) > .3) swipeEl.classList.add('used');
+}
 /* ── medidor de fuerza (solo muestra; la fuerza se da arrastrando) ── */
 const powerEl = $('#power');
 function renderPower() { powerEl.style.setProperty('--p', power.toFixed(3)); $('#power-out').textContent = Math.round(power * 100) + '%'; }
 
 $('#reset').onclick = () => { game.reset(); aimAngle = 0; power = 0; ai = null; renderPower(); hudKey = ''; };
-$('#mode').onclick = () => {
-  game = new Game(!game.vsAI); aimAngle = 0; power = 0; ai = null; renderPower(); hudKey = '';
-  $('#mode').textContent = game.vsAI ? T('"VS DOG"', '"VS PERRO"') : T('"2 PLAYERS"', '"2 JUGADORES"');
-};
 
 /* ── marcador ── */
 let hudKey = '', lastMsg = 0;
@@ -818,13 +830,14 @@ function galleryView() {
   const a = innerWidth / innerHeight, t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), portrait = a < 1;
   const halfW = portrait ? 2.05 : 4.15, halfH = 1.55;
   const d = Math.max(halfH / t, halfW / (t * a));
-  const pan = portrait ? THREE.MathUtils.clamp(-yaw * 5, -1.9, 1.9) : 0;
+  const pan = portrait ? THREE.MathUtils.clamp(yaw * 5, -1.9, 1.9) : 0;   // como un carrusel: deslizar a la izquierda muestra lo de la derecha
   galV.look.set(3.8 + pan, 1.72, -6.15); galV.pos.set(3.8 + pan, 1.78, -6.15 + d);
   return galV;
 }
 const poolV = {pos: new THREE.Vector3(), look: new THREE.Vector3(), up: new THREE.Vector3()};
 function poolView() {
   const a = innerWidth / innerHeight, portrait = a < 1;
+  if (portrait) return poolViewTall();
   const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const W = 4.5 * TS, D = 2.55 * TS;
   const spanV = (portrait ? W : D) * (portrait ? 1.46 : 1.6), spanH = (portrait ? D : W) * (portrait ? 1.45 : 1.38);
@@ -835,12 +848,36 @@ function poolView() {
   return poolV;
 }
 
+// hueco libre de la pantalla, medido una vez al entrar al billar o al girar el móvil
+let gap = null;
+function poolGap() {
+  if (gap) return gap;
+  const r = s => document.querySelector(s).getBoundingClientRect();
+  // abajo: el menú y la línea de ayuda (que cambia de texto; se reserva sitio para dos líneas)
+  return gap = {top: r('.pool-hud').bottom + 10, bottom: Math.max(innerHeight - r('#nav').top + 10, 134), left: r('#power').right + 6, right: innerWidth - r('#reset').left + 6};
+}
+// móvil en vertical: la mesa entera en el hueco que dejan el marcador (arriba), la fuerza (izq.),
+// "NUEVA PARTIDA" (der.) y la ayuda + menú (abajo)
+function poolViewTall() {
+  const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), a = innerWidth / innerHeight;
+  const {top, bottom, left, right} = poolGap();
+  const availW = innerWidth - left - right, availH = innerHeight - top - bottom;
+  const W = 4.5 * TS * 1.13, D = 2.55 * TS * 1.24;               // largo / ancho con bandas y troneras
+  const h = Math.max(W * innerHeight / (2 * t * availH), D * innerWidth / (2 * t * a * availW));
+  const wpp = 2 * h * t / innerHeight;                            // mundo por píxel
+  const cx = (left + innerWidth - right) / 2 - innerWidth / 2, cy = (top + innerHeight - bottom) / 2 - innerHeight / 2;
+  // vista cenital con "arriba" = +x: derecha de pantalla = +z, abajo = -x
+  const x = TABLE_POS.x + cy * wpp, z = TABLE_POS.z - cx * wpp;
+  poolV.look.set(x, TOP, z); poolV.pos.set(x, TOP + h, z + .001); poolV.up.set(1, 0, 0);
+  return poolV;
+}
+
 /* ───────────── bucle ─────────────
    Solo se vuelve a pintar la escena cuando algo cambia (cámara, bolas, hover, mapache).
    Quieto, el dibujo "tiembla" a 7 fps repitiendo solo el filtro de tinta, que es barato. */
 const clock = new THREE.Clock(), tmp = new THREE.Vector3(), off = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 let lastBoil = -1, perfSum = 0, perfN = 0, lastT = performance.now(), pendingHover = null;
-let lastRender = 0, poolKey = "", perfWindow = 12, slowStreak = 0, downgraded = false;
+const lastCam = new THREE.Vector3(); let lastMove = 0, lastRender = 0, poolKey = "", perfWindow = 12, slowStreak = 0, downgraded = false;
 const panelEl = $('#panel');
 const MAX_QUALITY = quality;
 
@@ -909,8 +946,8 @@ function frame(now) {
       buddyHead.position.y = now < talkUntil ? .98 + (boil % 2) * .035 : .98;
       // vapor: sube, se ensancha y vuelve a empezar
       steam.forEach((p, i) => { const k = ((t * .45 + i / 3) % 1); p.position.y = 1.02 + k * .32; p.position.x = -.85 + Math.sin(t * 2 + i * 2) * .025; p.scale.setScalar(.6 + k * 1.3); p.visible = k < .9; });
-      // celular: ráfagas de "BEP BEP" urgentes, casi sin pausa
-      const ring = (t % 3.2) < 1;
+      // celular: "BEP BEP" cada 1,5 s
+      const ring = (t % 1.5) < .55;   // un BEP BEP cada 1,5 s
       if (phone) { const j = ring ? (boil % 2 ? 1 : -1) : 0; phone.position.x = .78 + j * .014; phone.position.z = .12; phone.rotation.y = -.35 + j * .08; }
       beps.forEach((sp, i) => {
         const on = ring && i < 2 && ((boil + i) % 2 === 0);
@@ -939,7 +976,8 @@ function frame(now) {
     if (ft < 120 && ft > 0) { perfSum += ft; perfN++; }
     if (perfN >= perfWindow) {
       const avg = perfSum / perfN; perfSum = perfN = 0; perfWindow = 40;
-      if (avg > 22 && quality > MIN_QUALITY) { quality = Math.max(MIN_QUALITY, quality * .8); resizeTargets(); slowStreak++; downgraded = true; }
+      // solo si va de verdad lento (<~25 fps); muchos móviles van a 30 fps fijos en ahorro de batería
+      if (avg > 40 && quality > MIN_QUALITY) { quality = Math.max(MIN_QUALITY, quality * .8); resizeTargets(); slowStreak++; downgraded = true; }
       // si aun al mínimo va lento: sombras más simples y sin sombras de bolas
       if (slowStreak >= 3 && quality <= MIN_QUALITY && renderer.shadowMap.type !== THREE.BasicShadowMap) {
         renderer.shadowMap.type = THREE.BasicShadowMap; sun.shadow.mapSize.setScalar(1024); sun.shadow.map?.dispose(); sun.shadow.map = null;
@@ -947,12 +985,16 @@ function frame(now) {
       }
     }
   }
+  // con la cámara quieta, vuelve a la nitidez completa (el dibujo quieto cuesta poco)
+  // "quieta" = la cámara no se ha movido (los muñecos del garaje se animan siempre, eso no cuenta)
+  if (camera.position.distanceToSquared(lastCam) > 1e-6 || dragging || game.busy) { lastMove = now; lastCam.copy(camera.position); }
+  else if (quality < MAX_QUALITY && now - lastMove > 1200) { quality = MAX_QUALITY; resizeTargets(); perfSum = perfN = 0; }
   sceneDirty = false; lastT = now;
 }
 
 let resizeTimer;
 addEventListener('resize', () => {
-  fitView(); labelEls.forEach(l => { l.w = 0; });
+  fitView(); labelEls.forEach(l => { l.w = 0; }); gap = null;
   renderer.setSize(innerWidth, innerHeight); sceneDirty = true;
   clearTimeout(resizeTimer); resizeTimer = setTimeout(resizeTargets, 150);
 });

@@ -93,10 +93,10 @@
   };
 
   /* ── contenido de los paneles ── */
-  const links = () => `<div class="links">${P.links.map(([n, u]) => `<a class="tag-btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">"${esc(n.toUpperCase())}" ↗</a>`).join('')}</div>`;
+  const links = () => `<div class="links">${P.links.map(([n, u]) => `<a class="tag-btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">"${esc(n.toUpperCase())}" →</a>`).join('')}</div>`;
   const projectButtons = p => `<div class="links">
-      <a class="big-btn small" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${T("\"VIEW ON GITHUB\" ↗", "\"VER EN GITHUB\" ↗")}</a>
-      ${p.demo ? `<a class="tag-btn" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer">${T("\"TRY THE DEMO\" ↗", "\"PROBAR LA DEMO\" ↗")}</a>` : ''}</div>`;
+      <a class="big-btn small" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${T("\"VIEW ON GITHUB\" →", "\"VER EN GITHUB\" →")}</a>
+      ${p.demo ? `<a class="tag-btn" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer">${T("\"TRY THE DEMO\" →", "\"PROBAR LA DEMO\" →")}</a>` : ''}</div>`;
   const projectRow = (p, i) => `<button class="row" data-panel="project:${i}">
       <canvas width="120" height="120" data-sketch="${esc(p.sketch)}" aria-hidden="true"></canvas>
       <span class="row-txt"><b>"${esc(p.title)}"</b><small>${esc(p.text)}</small><i>${esc(p.stack.join(' / '))}</i></span>
@@ -115,24 +115,24 @@
       <div class="p-sub">${T("\"CONTACT\"", "\"CONTACTO\"")}</div>
       <p><a class="mail" href="mailto:${esc(P.email)}">${esc(P.email)}</a></p>
       ${links()}
-      ${next([[T('"SEE MY PROJECTS" →', '"VER MIS PROYECTOS" →'), 'go:gallery', true], [T('"MY CERTIFICATE" ★', '"MI CERTIFICADO" ★'), 'go:quad']])}`,
+      ${next([[T('"SEE MY PROJECTS" →', '"VER MIS PROYECTOS" →'), 'go:gallery', true], [T('"MY CERTIFICATE" ★︎', '"MI CERTIFICADO" ★︎'), 'go:quad']])}`,
     projects: () => `<div class="p-eyebrow"><span class="ziptie">01</span>${T("\"PROJECTS\"", "\"PROYECTOS\"")}</div>
       <h2 class="p-title">${P.projects.length} repos.</h2><span class="p-hand">${T("everything on my GitHub", "todo lo que hay en mi GitHub")}</span>
       <div class="filters" role="group" aria-label="Filter">${[T('All', 'Todos'), ...cats()].map((c, i) => `<button class="tag-btn${i ? '' : ' on'}" data-filter="${esc(c)}">"${esc(c.toUpperCase())}"</button>`).join('')}</div>
       ${cats().map(cat => `<section class="cat" data-cat="${esc(cat)}"><div class="p-sub">"${esc(cat.toUpperCase())}"</div>
         ${P.projects.map((p, i) => p.cat === cat ? projectRow(p, i) : '').join('')}</section>`).join('')}
-      <div class="links"><a class="tag-btn" href="${esc(P.github)}" target="_blank" rel="noopener noreferrer">${T("\"GITHUB PROFILE\" ↗", "\"PERFIL DE GITHUB\" ↗")}</a></div>
-      ${next([[T('"LET\'S TALK?" →', '"¿HABLAMOS?" →'), 'contact', true], [T('"MY AWARDS" ★', '"MIS LOGROS" ★'), 'go:quad']])}`,
+      <div class="links"><a class="tag-btn" href="${esc(P.github)}" target="_blank" rel="noopener noreferrer">${T("\"GITHUB PROFILE\" →", "\"PERFIL DE GITHUB\" →")}</a></div>
+      ${next([[T('"LET\'S TALK?" →', '"¿HABLAMOS?" →'), 'contact', true], [T('"MY AWARDS" ★︎', '"MIS LOGROS" ★︎'), 'go:quad']])}`,
     logros: () => `<div class="p-eyebrow"><span class="ziptie">04</span>${T("\"AWARDS\"", "\"LOGROS\"")}</div>
       <h2 class="p-title">${T("Trophy shelf.", "Estante de trofeos.")}</h2><span class="p-hand">${T("certificates & awards", "certificados y logros")}</span>
       ${P.achievements.length ? P.achievements.map((a, i) => `<article class="trophy" data-panel="logro:${i}">
-          <span class="t-ico" aria-hidden="true">★</span>
+          <span class="t-ico" aria-hidden="true">★︎</span>
           <div><span class="n">${esc(a.kind.toUpperCase())} — ${esc(a.org)} — ${esc(a.year)}</span><h3>"${esc(a.title)}"</h3><p>${esc(a.text)}</p>
-          ${a.url ? `<a class="go" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${T("\"VIEW\" ↗", "\"VER\" ↗")}</a>` : ''}</div></article>`).join('')
+          ${a.url ? `<a class="go" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${T("\"VIEW\" →", "\"VER\" →")}</a>` : ''}</div></article>`).join('')
         : T('<p>My certificates will go here.</p>', '<p>Aquí irán mis certificados.</p>')}
       <p class="small-note">${T("More certificates on the way.", "Más certificados en camino.")}</p>
       ${next([[T('"SEE THE PROJECTS" →', '"VER LOS PROYECTOS" →'), 'go:gallery', true], [T('"ABOUT ME"', '"SOBRE MÍ"'), 'go:desk']])}`,
-    phone: () => `<div class="p-eyebrow"><span class="ziptie">☎</span>${T("\"1 NEW MESSAGE\" — now", "\"1 MENSAJE NUEVO\" — ahora")}</div>
+    phone: () => `<div class="p-eyebrow"><span class="ziptie">SMS</span>${T("\"1 NEW MESSAGE\" — now", "\"1 MENSAJE NUEVO\" — ahora")}</div>
       <div class="msg"><b>${T("\"VISITOR\"", "\"VISITANTE\"")}</b><p>${T("Hey, I saw your garage. Can we talk about a project?", "Oye, vi tu garaje. ¿Hablamos de un proyecto?")}</p></div>
       <div class="msg me"><b>"JOSHUA"</b><p>${T("Sure! Write to me and let's see. I reply fast.", "¡Claro! Escríbeme y lo vemos. Respondo rápido.")}</p></div>
       <p style="margin-top:18px"><a class="mail" href="mailto:${esc(P.email)}">${esc(P.email)}</a></p>
@@ -157,19 +157,19 @@
         <p class="p-lead">${esc(p.text)}</p>
         <div class="chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
         ${projectButtons(p)}
-        ${(() => { const k = P.achievements.findIndex(a => a.project === p.name); return k < 0 ? '' : `<button class="cert-link" data-panel="go:quad"><span>★</span>${T('This project has a certificate', 'Este proyecto tiene certificado')}: "${esc(P.achievements[k].title)}". ${T('See it on the shelf', 'Ve a verlo al estante')} →</button>`; })()}
+        ${(() => { const k = P.achievements.findIndex(a => a.project === p.name); return k < 0 ? '' : `<button class="cert-link" data-panel="go:quad"><span>★︎</span>${T('This project has a certificate', 'Este proyecto tiene certificado')}: "${esc(P.achievements[k].title)}". ${T('See it on the shelf', 'Ve a verlo al estante')} →</button>`; })()}
         ${next([[`${T('"NEXT', '"SIGUIENTE')}: ${esc(P.projects[(i + 1) % P.projects.length].title.toUpperCase())}" →`, 'project:' + ((i + 1) % P.projects.length), true],
                 [T('← "PREVIOUS"', '← "ANTERIOR"'), 'project:' + ((i - 1 + P.projects.length) % P.projects.length)], [T('"ALL"', '"TODOS"'), 'projects']])}`;
     } else if (name.startsWith('logro:')) {
       const a = P.achievements[Number(name.split(':')[1])];
       if (!a) return;
       const pi = pIdx(a.project);
-      html = `<div class="p-eyebrow"><span class="ziptie">★</span>"${esc(a.kind.toUpperCase())}" — ${esc(a.year)}</div>
+      html = `<div class="p-eyebrow"><span class="ziptie">★︎</span>"${esc(a.kind.toUpperCase())}" — ${esc(a.year)}</div>
         <h2 class="p-title">"${esc(a.title)}"</h2><span class="p-hand">${esc(a.org)}</span>
         ${a.image ? `<a class="cert" href="${esc(a.image)}" target="_blank" rel="noopener"><img src="${esc(a.image)}" alt="${T('Certificate', 'Certificado')}: ${esc(a.title)}" loading="lazy"></a>` : ''}
         <p class="p-lead">${esc(a.text)}</p>
         ${a.id ? `<p class="small-note">${T('Certificate ID', 'ID del certificado')}: ${esc(a.id)}</p>` : ''}
-        <div class="links">${a.image ? `<a class="big-btn small" href="${esc(a.image)}" target="_blank" rel="noopener">${T("\"VIEW CERTIFICATE\" ↗", "\"VER CERTIFICADO\" ↗")}</a>` : ''}
+        <div class="links">${a.image ? `<a class="big-btn small" href="${esc(a.image)}" target="_blank" rel="noopener">${T("\"VIEW CERTIFICATE\" →", "\"VER CERTIFICADO\" →")}</a>` : ''}
         ${pi >= 0 ? `<button class="big-btn small" data-panel="project:${pi}">${T("\"VIEW PROJECT\" →", "\"VER PROYECTO\" →")}</button>` : ''}</div>
         ${next([[T('"MORE PROJECTS" →', '"MÁS PROYECTOS" →'), 'go:gallery', true], [T('"BACK TO THE SHELF"', '"VOLVER AL ESTANTE"'), 'go:quad']])}`;
     } else html = views[name]?.();

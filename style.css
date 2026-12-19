@@ -348,3 +348,29 @@ body:not(.failed) .grain{display:none}
 .bubble b{display:grid;place-items:center;background:var(--ink);color:var(--paper);font-size:10px;letter-spacing:.08em;padding:6px 8px;white-space:nowrap}
 .bubble span{background:var(--paper);font-size:12px;font-weight:700;letter-spacing:.04em;line-height:1.35;padding:8px 11px;border:3px solid var(--ink);border-image:var(--rough) 16 / 7px / 1px round;box-shadow:4px 4px 0 var(--accent)}
 .p-title .alias{display:inline-block;text-transform:none;font-size:.62em;letter-spacing:-.02em;vertical-align:.12em;background:var(--accent);padding:0 .12em .04em;transform:rotate(-2deg)}
+
+/* billar: el perro ladra al entrar */
+.pl.bark{animation:bark .18s steps(2) 6}
+@keyframes bark{0%{transform:translate(-2px,1px) rotate(-1deg)}100%{transform:translate(2px,-1px) rotate(1deg)}}
+/* móvil: "NUEVA PARTIDA" de lado, centrado a la derecha */
+@media (max-width:760px){
+  .pool-btns{left:auto;right:6px;top:50%;transform:translateY(-50%);display:block}
+  .pool-btns .tag-btn{writing-mode:vertical-rl;padding:12px 7px;font-size:10px;letter-spacing:.14em}
+}
+
+/* pared de proyectos en móvil: barra "desliza para ver más" con flechas */
+.swipe{display:none}
+@media (orientation:portrait){
+  body.walling:not(.panel-open) .swipe{display:grid}
+}
+.swipe{position:fixed;z-index:19;left:50%;bottom:92px;transform:translateX(-50%);grid-template-columns:auto 1fr auto;align-items:center;gap:10px;width:min(320px,calc(100vw - 32px));padding:9px 12px 12px;background:var(--paper);border:1.5px solid var(--ink);border-image:var(--rough) 12 / 10px / 2px stretch;box-shadow:4px 4px 0 var(--accent);pointer-events:none;--k:.5}
+.swipe span{font-size:11px;font-weight:700;letter-spacing:.12em;text-align:center}
+.swipe i{font-style:normal;font-size:20px;font-weight:700;line-height:1;transition:opacity .2s}
+.swipe .l{animation:nudge-l 1.1s ease-in-out infinite}
+.swipe .r{animation:nudge-r 1.1s ease-in-out infinite}
+.swipe.at-l .l,.swipe.at-r .r{opacity:.15;animation:none}
+.swipe .track{grid-column:1 / -1;position:relative;height:6px;border:1.5px solid var(--ink);background:repeating-linear-gradient(-45deg,var(--ink) 0 1px,transparent 1px 5px)}
+.swipe .thumb{position:absolute;top:-1.5px;bottom:-1.5px;width:40%;left:calc(var(--k) * 60%);background:var(--ink);box-shadow:0 0 0 2px var(--accent)}
+.swipe.used{opacity:.85}
+@keyframes nudge-l{50%{transform:translateX(-5px)}}
+@keyframes nudge-r{50%{transform:translateX(5px)}}
