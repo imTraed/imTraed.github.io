@@ -10,13 +10,32 @@
   let seed = 1;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const jit = (v, j) => v + (rnd() - .5) * j;
+  // trazo de tinta: cada tramo se parte en pasos que tiemblan, se pasa un poco en las puntas
+  // y se repasa con una segunda línea más fina, como dibujado con rotulador
   function rough(c, pts, {passes = 2, j = 4, close = false} = {}) {
+    const base = c.lineWidth;
+    if (close) pts = [...pts, pts[0]];
     for (let p = 0; p < passes; p++) {
+      c.lineWidth = base * (p ? .5 : 1) * (.85 + rnd() * .3);
       c.beginPath();
-      pts.forEach(([x, y], i) => i ? c.lineTo(jit(x, j), jit(y, j)) : c.moveTo(jit(x, j), jit(y, j)));
-      if (close) c.closePath();
+      let first = true;
+      for (let k = 1; k < pts.length; k++) {
+        const [ax, ay] = pts[k - 1], [bx, by] = pts[k], len = Math.hypot(bx - ax, by - ay) || 1;
+        const nx = -(by - ay) / len, ny = (bx - ax) / len, steps = Math.max(2, Math.round(len / (j * 3)));
+        const over = j * (.4 + rnd() * .6), ph = rnd() * 6.28, amp = j * .45, bow = (rnd() - .5) * j * .9;
+        for (let s = 0; s <= steps; s++) {
+          let t = s / steps;
+          if (k === 1 && s === 0) t = -over / len; if (k === pts.length - 1 && s === steps) t = 1 + over / len;
+          const w = Math.sin(t * 6.28 * (1 + len / 120) + ph) * amp + Math.sin(t * Math.PI) * bow + (rnd() - .5) * j * .35;
+          const x = ax + (bx - ax) * t + nx * w, y = ay + (by - ay) * t + ny * w;
+          if (first) { c.moveTo(x, y); first = false; } else c.lineTo(x, y);
+        }
+      }
       c.stroke();
     }
+    c.lineWidth = base;
+    // alguna gota de tinta al final del trazo
+    if (rnd() < .35) { const [x, y] = pts[pts.length - 1]; c.beginPath(); c.arc(jit(x, j), jit(y, j), base * (.5 + rnd() * .4), 0, 7); c.fill(); }
   }
   const circlePts = (cx, cy, r, n = 30) => Array.from({length: n + 1}, (_, i) => [cx + Math.cos(i / n * 6.283) * r, cy + Math.sin(i / n * 6.283) * r]);
   const rectPts = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
@@ -24,9 +43,9 @@
 
   /* dibuja un icono de proyecto dentro del cuadro (x, y, s) */
   function icon(c, kind, X, Y, S) {
-    const u = S / 100, at = (x, y) => [X + x * u, Y + y * u], j = u * 1.2;
+    const u = S / 100, at = (x, y) => [X + x * u, Y + y * u], j = u * 2.2;
     const R = (pts, o) => rough(c, pts.map(([x, y]) => at(x, y)), {j, ...o});
-    const C = (x, y, r) => rough(c, circlePts(X + x * u, Y + y * u, r * u), {j});
+    const C = (x, y, r) => rough(c, circlePts(X + x * u, Y + y * u, r * u, 14), {j: j * .6});
     const B = (x, y, r) => blob(c, X + x * u, Y + y * u, r * u);
     if (kind === 'film') { C(42, 50, 30); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283; C(42 + Math.cos(a) * 17, 50 + Math.sin(a) * 17, 7); } B(42, 50, 4); R([[64, 74], [92, 62], [96, 92]]); }
     else if (kind === 'route') {
@@ -49,6 +68,8 @@
   window.drawSketch = (c, kind, w, h) => {
     seed = 7 + kind.length * 31;
     c.fillStyle = '#f4f0e6'; c.fillRect(0, 0, w, h);
+    c.fillStyle = 'rgba(17,17,17,.16)';
+    for (let i = 0; i < w * h / 260; i++) c.fillRect(rnd() * w, rnd() * h, rnd() < .9 ? 1 : 2, 1);
     c.strokeStyle = c.fillStyle = '#111'; c.lineCap = c.lineJoin = 'round'; c.lineWidth = Math.max(2, w / 55);
     const s = Math.min(w, h) * .8; icon(c, kind, (w - s) / 2, (h - s) / 2, s);
   };
@@ -146,7 +167,16 @@
       ${next([[T('"SEE MY PROJECTS" →', '"VER MIS PROYECTOS" →'), 'go:gallery', true], [T('"PLAY POOL"', '"JUGAR AL BILLAR"'), 'go:pool']])}`,
   };
 
-  window.openPortfolioPanel = (name) => {
+  /* ── historial del panel: "← VOLVER" lleva a donde estabas (con el mismo filtro y scroll) ── */
+  let current = null, stack = [];
+  const kind = n => n?.split(':')[0];
+  const snapshot = () => ({name: current, scroll: dialog.scrollTop, filter: body.querySelector('[data-filter].on')?.dataset.filter});
+  const backLabel = n => n === 'projects' ? T('← "BACK TO THE LIST"', '← "VOLVER A LA LISTA"') : n === 'about' ? T('← "BACK TO ABOUT ME"', '← "VOLVER A SOBRE MÍ"') : T('← "BACK"', '← "VOLVER"');
+  dialog.addEventListener('close', () => { current = null; stack = []; });
+
+  window.openPortfolioPanel = (name, restore) => {
+    // al cambiar de panel se guarda el anterior; pasar de un proyecto a otro (siguiente/anterior) no apila
+    if (!restore && dialog.open && current && current !== name && !(kind(current) === kind(name) && name.includes(':'))) stack.push(snapshot());
     let html;
     if (name.startsWith('project:')) {
       const i = Number(name.split(':')[1]), p = P.projects[i];
@@ -176,10 +206,17 @@
     if (!html) return;
     const zone = name === 'about' ? 'desk' : name.startsWith('project') ? 'gallery' : name.startsWith('logro') ? 'quad' : null;
     if (zone) window.portfolioGo?.(zone);
+    const prev = stack[stack.length - 1];
+    if (prev) html = `<button class="p-back" data-back>${backLabel(prev.name)}</button>` + html;
+    current = name;
     body.innerHTML = html;
     body.querySelectorAll('canvas[data-sketch]').forEach(cv => window.drawSketch(cv.getContext('2d'), cv.dataset.sketch, cv.width, cv.height));
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
+    if (restore) {
+      if (restore.filter) body.querySelector(`[data-filter="${CSS.escape(restore.filter)}"]`)?.click();
+      dialog.scrollTop = restore.scroll || 0;
+    }
   };
 
   document.addEventListener('click', e => {
@@ -189,6 +226,7 @@
       body.querySelectorAll('.cat').forEach(s => { s.hidden = f.dataset.filter !== T('All', 'Todos') && s.dataset.cat !== f.dataset.filter; });
       return;
     }
+    if (e.target.closest('[data-back]')) { const s = stack.pop(); if (s) window.openPortfolioPanel(s.name, s); return; }
     const b = e.target.closest('[data-panel]');
     if (!b) return;
     if (b.dataset.panel.startsWith('go:')) { dialog.close(); window.portfolioGo?.(b.dataset.panel.slice(3)); }
