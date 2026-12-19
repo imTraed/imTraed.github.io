@@ -115,7 +115,7 @@
   const links = () => `<div class="links">${P.links.map(([n, u]) => `<a class="tag-btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">"${esc(n.toUpperCase())}" →</a>`).join('')}</div>`;
   const projectButtons = p => `<div class="links">
       <a class="big-btn small" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${T("\"VIEW ON GITHUB\" →", "\"VER EN GITHUB\" →")}</a>
-      ${p.demo ? `<a class="tag-btn" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer">${T("\"TRY THE DEMO\" →", "\"PROBAR LA DEMO\" →")}</a>` : ''}</div>`;
+      ${p.demo ? `<a class="big-btn small" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer">${T("\"VIEW THE WEBSITE\" →", "\"VER LA WEB\" →")}</a>` : ''}</div>`;
   const projectRow = (p, i) => `<button class="row" data-panel="project:${i}">
       <canvas width="120" height="120" data-sketch="${esc(p.sketch)}" aria-hidden="true"></canvas>
       <span class="row-txt"><b>"${esc(p.title)}"</b><small>${esc(p.text)}</small><i>${esc(p.stack.join(' / '))}</i></span>
