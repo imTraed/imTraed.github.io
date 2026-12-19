@@ -1,232 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Joshua | Full Stack Developer</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><style>@media (prefers-color-scheme: light) { .bg { fill: white; } .txt { fill: black; } } @media (prefers-color-scheme: dark) { .bg { fill: black; } .txt { fill: white; } }</style><rect class='bg' width='100' height='100' rx='20' fill='black'/><text class='txt' x='50%' y='50%' dominant-baseline='central' text-anchor='middle' font-family='Inter, sans-serif' font-size='60' font-weight='800' fill='white'>J</text></svg>">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#efece4">
+<meta name="description" content="Joshua Jacome — Full Stack Developer. A hand-drawn 3D portfolio to explore: projects, about me and a playable pool table.">
+<title>"PORTFOLIO" — Joshua Jacome</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23efece4'/%3E%3Ctext x='8' y='46' font-family='Arial' font-weight='700' font-size='38' fill='%23111'%3E%22J%22%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
 <body>
+<div id="scene" aria-label="Hand-drawn 3D portfolio"></div>
+<div class="grain" aria-hidden="true"></div>
 
-    <canvas id="canvas-bg"></canvas>
+<header class="top">
+  <a class="brand" href="./" aria-label="Home">
+    <b>JOSHUA JACOME</b>
+    <span>"FULL STACK DEVELOPER"</span>
+  </a>
+  <div class="meta">"PORTFOLIO" <span>©2026</span></div>
+  <div class="top-r">
+    <button id="lang" class="tag-btn lang" aria-label="Language / Idioma"><span data-l="en">EN</span> / <span data-l="es">ES</span></button>
+    <button class="tag-btn" data-panel="contact" data-es='"CONTACTO"'>"CONTACT"</button>
+  </div>
+</header>
 
-    <div class="nav-trigger prev hidden" id="prevBtn" onclick="navigate(-1)">
-        <div class="nav-icon"><i class="fas fa-chevron-left"></i></div>
-        <span class="nav-label" id="prevLabel">Anterior</span>
-    </div>
 
-    <div class="nav-trigger next" id="nextBtn" onclick="navigate(1)">
-        <span class="nav-label" id="nextLabel">Siguiente</span>
-        <div class="nav-icon"><i class="fas fa-chevron-right"></i></div>
-    </div>
 
-    <main class="slider-container" id="scroller">
-        
-        <section class="slide active" id="hero" data-title="Home">
-            <div class="content">
-                <h1 class="apple-title fade-up">
-                    Hi, I'm <span class="gradient-text">Joshua.</span>
-                </h1>
+<div id="loading" role="status"><b>"PORTFOLIO"</b><span id="load-text" data-es="sacando el lápiz">sharpening the pencil</span></div>
 
-                <div class="hero-layout fade-up delay-1">
-                    <p class="hero-subtitle">
-                        Full Stack Developer | Python Specialist
-                    </p>
+<!-- Etiquetas sobre los objetos -->
+<div id="labels" aria-label="Garage zones"></div>
 
-                    <div class="hero-badge fade-down">
-                        <i class="fas fa-circle pulse-icon"></i>
-                        <span>Open to Work</span>
-                    </div>
+<!-- Info de zona -->
+<section id="zone" hidden aria-live="polite">
+  <span class="zone-n" id="zone-n"></span>
+  <h2 id="zone-title"></h2>
+  <p id="zone-text"></p>
+  <div id="zone-actions"></div>
+</section>
 
-                    <div class="hero-actions">
-                        <a href="https://github.com/imTraed" target="_blank" class="btn-apple-primary">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                        <a href="https://www.linkedin.com/in/itraed/" target="_blank" class="btn-apple-secondary">
-                            <i class="fab fa-linkedin"></i> LinkedIn
-                        </a>
-                        <a href="https://www.instagram.com/itraed/" target="_blank" class="btn-apple-secondary">
-                            <i class="fab fa-instagram"></i> Instagram
-                        </a>
-                        <a href="mailto:joshua1756j@gmail.com" class="btn-apple-secondary">
-                            <i class="fas fa-envelope"></i> Email
-                        </a>
-                    </div>
-                </div>
+<button id="back" class="tag-btn back" hidden data-es='← "VOLVER"'>← "BACK"</button>
 
-                <div class="scroll-hint mobile-only fade-up delay-2">
-                    <span>Scroll Down</span>
-                    <p>About Me <i class="fas fa-chevron-down"></i></p>
-                </div>
+<!-- Billar: marcador, fuerza y mensajes -->
+<section id="pool" hidden aria-label="Pool">
+  <div class="pool-hud">
+    <div class="pl" id="pl0"><b>"YOU"</b><span id="grp0">0 / 8</span><div class="pips" id="pips0"></div></div>
+    <div class="vs">VS</div>
+    <div class="pl right" id="pl1"><b>"DOG"</b><span id="grp1">0 / 8</span><div class="pips" id="pips1"></div></div>
+  </div>
+  <div id="pool-msg" class="pool-msg" aria-live="polite"></div>
+  <div id="power" class="power" role="slider" aria-label="Power" aria-valuemin="0" aria-valuemax="100">
+    <span class="power-label" data-es='"FUERZA"'>"POWER"</span>
+    <div class="power-track" id="power-track"><div class="power-fill"></div><div class="power-cue"></div></div>
+    <output id="power-out">0%</output>
+  </div>
+  <p id="pool-hint" class="pool-hint"></p>
+  <div class="pool-btns"><button id="reset" class="tag-btn" data-es='"NUEVA PARTIDA"'>"NEW GAME"</button><button id="mode" class="tag-btn" data-es='"VS PERRO"'>"VS DOG"</button></div>
+</section>
 
-            </div>
-        </section>
+<footer class="bottom">
+  <div class="status"><i></i> <span data-es="DISPONIBLE PARA COLABORAR">OPEN TO COLLABORATE</span></div>
+  <nav id="nav" aria-label="Go to a zone">
+    <button data-zone="overview" aria-pressed="true"><small>00</small>"PORTFOLIO"</button>
+    <button data-zone="gallery"><small>01</small><span data-es='"PROYECTOS"'>"PROJECTS"</span></button>
+    <button data-zone="desk"><small>02</small><span data-es='"SOBRE MÍ"'>"ABOUT ME"</span></button>
+    <button data-zone="pool"><small>03</small><span data-es='"BILLAR"'>"POOL"</span></button>
+    <button data-zone="quad"><small>04</small><span data-es='"LOGROS"'>"AWARDS"</span></button>
+  </nav>
+  <div class="hint" id="hint">DRAG TO LOOK · CLICK AN OBJECT</div>
+</footer>
 
-        <section class="slide" id="about" data-title="About">
-            <div class="content">
-                <h2 class="section-title fade-up">Engineering <span class="gradient-text">Solutions.</span></h2>
-                
-                <div class="apple-glass-pane about-pane fade-up delay-1">
-                    <div class="about-bio">
-                        <p class="lead-text">Engineering Student & Developer.</p>
-                        <p>I focus on building <strong>scalable web solutions</strong>. My technical expertise centers on <strong>Python</strong> for robust backend architecture, seamlessly integrated with standard frontend technologies.</p>
-                    </div>
+<section id="fallback" hidden>
+  <h2 data-es='"SIN 3D"'>"NO 3D"</h2>
+  <p data-es="Tu navegador no puede dibujar el garaje, pero todo sigue aquí.">Your browser can't draw the garage, but everything is still here.</p>
+  <button class="big-btn small" data-panel="projects" data-es='"PROYECTOS"'>"PROJECTS"</button>
+  <button class="tag-btn" data-panel="about" data-es='"SOBRE MÍ"'>"ABOUT ME"</button>
+</section>
 
-                    <div class="about-highlights">
-                        <div class="highlight-item">
-                            <i class="fas fa-server gradient-icon"></i>
-                            <div>
-                                <h4>Backend Architecture</h4>
-                                <p> robust logic & secure data handling.</p>
-                            </div>
-                        </div>
-                        <div class="highlight-item">
-                            <i class="fas fa-project-diagram gradient-icon"></i>
-                            <div>
-                                <h4>Algorithms</h4>
-                                <p>Optimization & Logistical Solutions.</p>
-                            </div>
-                        </div>
-                        <div class="highlight-item">
-                            <i class="fas fa-code-branch gradient-icon"></i>
-                            <div>
-                                <h4>Scalability</h4>
-                                <p>Building systems that grow.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<dialog id="panel"><button id="close" class="close" aria-label="Close">×</button><div id="panel-body"></div></dialog>
 
-                <div class="scroll-hint mobile-only">
-                    <span>Keep Scrolling</span>
-                    <p>My Tech Stack <i class="fas fa-chevron-down pulse-icon"></i></p>
-                </div>
-            </div>
-        </section>
+<noscript><div class="noscript">Joshua Jacome — Full Stack Developer. <a href="https://github.com/imTraed">GitHub</a> · <a href="mailto:joshua1756j@gmail.com">Contact</a></div></noscript>
 
-        <section class="slide" id="stack" data-title="Stack">
-            <div class="content">
-                <h2 class="section-title fade-up">Tech <span class="gradient-text">Specialization.</span></h2>
-                
-                <div class="apple-glass-pane stack-pane fade-up delay-1">
-                    <div class="stack-column">
-                        <h3 class="stack-header"><i class="fas fa-database"></i> Backend & Data</h3>
-                        <ul class="stack-list">
-                            <li><i class="fab fa-python"></i> Python </li>
-                            <li><i class="fas fa-flask"></i> Flask Framework</li>
-                            <li><i class="fas fa-network-wired"></i> Optimization Algos</li>
-                            <li><i class="fas fa-server"></i> RESTful APIs</li>
-                        </ul>
-                    </div>
-
-                    <div class="stack-column">
-                        <h2 class="stack-header"><i class="fas fa-desktop"></i> User Interface</h3>
-                        <ul class="stack-list">
-                            <li><i class="fab fa-html5"></i> HTML5 & CSS3</li>
-                            <li><i class="fab fa-js"></i> JavaScript</li>
-                            <li><i class="fas fa-layer-group"></i> Jinja2 Templates</li>
-                            <li><i class="fas fa-mobile-alt"></i> Responsive Design</li>
-                        </ul>
-                    </div>
-
-                    <div class="stack-column">
-                        <h3 class="stack-header"><i class="fas fa-tools"></i> Tools</h3>
-                        <ul class="stack-list">
-                            <li><i class="fab fa-git-alt"></i> Git & Version Control</li>
-                            <li><i class="fab fa-github"></i> Github</li>
-                            <li><i class="fas fa-database"></i> SQL</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="scroll-hint mobile-only">
-                    <span>Keep Scrolling</span>
-                    <p>Featured Projects <i class="fas fa-chevron-down pulse-icon"></i></p>
-                </div>
-            </div>
-        </section>
-
-        <section class="slide" id="projects" data-title="Projects">
-            <div class="content full-height-content">
-                <h2 class="section-title fade-up">Featured <span class="gradient-text">Projects.</span></h2>
-                
-                <div class="carousel-wrapper">
-                    
-                    <button class="nav-arrow left hidden" onclick="scrollCarousel('projectFeed', -1)">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-
-                    <div class="project-vertical-feed" id="projectFeed">
-                        
-                        <div class="project-card-large glass-effect">
-                            <div class="card-visual">
-                                <i class="fas fa-film accent-icon-large"></i>
-                            </div>
-                            <div class="card-details">
-                                <span class="p-category">Recommendation System</span>
-                                <h3>Tobucks Cinema</h3>
-                                <p>Full-stack web application. Engineered the backend architecture handling secure user authentication, session management, and dynamic content filtering logic.</p>
-                                <div class="p-stack">
-                                    <span>Python</span><span>Flask</span><span>Jinja2</span>
-                                </div>
-                                <button class="btn-apple-primary" onclick="openModal('tobucks')">View Details</button>
-                            </div>
-                        </div>
-
-                        <div class="project-card-large glass-effect">
-                            <div class="card-visual">
-                                <i class="fas fa-code-branch accent-icon-large"></i>
-                            </div>
-                            <div class="card-details">
-                                <span class="p-category">Personal Projects</span>
-                                <h3>More Repositories</h3>
-                                <p>I am actively expanding my specialization in advanced tools. Explore my GitHub to see more optimization and logic projects.</p>
-                                <div class="p-stack">
-                                    <span>Git</span><span>Open Source</span>
-                                </div>
-                                <a href="https://github.com/imTraed?tab=repositories" target="_blank" class="btn-apple-secondary">Go to GitHub</a>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <button class="nav-arrow right" onclick="scrollCarousel('projectFeed', 1)">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <div id="modal-tobucks" class="modal-overlay">
-        <div class="apple-modal">
-            <button class="close-modal" onclick="closeModal('tobucks')"><i class="fas fa-times"></i></button>
-            <div class="modal-header-content">
-                <h2 class="gradient-text">Tobucks System</h2>
-                <p class="modal-sub">Movie Recommendation Engine</p>
-            </div>
-            <div class="modal-body-content">
-                <p>
-                    Tobucks showcases a robust implementation of a web application using Python and Flask. It focuses on the logic behind content delivery and user session security.
-                </p>
-                <ul class="apple-features">
-                    <li><i class="fas fa-check-circle gradient-icon"></i> <strong>Backend Logic:</strong> Python-based architecture.</li>
-                    <li><i class="fas fa-shield-alt gradient-icon"></i> <strong>Security:</strong> Handled user authentication & sessions.</li>
-                    <li><i class="fas fa-filter gradient-icon"></i> <strong>Dynamic Filtering:</strong> Real-time content logic.</li>
-                </ul>
-            </div>
-            <div class="modal-footer-action">
-                 <a href="https://tobucks-app.onrender.com/" target="_blank" class="btn-apple-primary full-width">
-                    View Web <i class="fab fa-github" style="margin-left: 10px;"></i>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
+<script src="content.js"></script>
+<script src="ui.js"></script>
+<script type="module" src="script.js"></script>
 </body>
 </html>
