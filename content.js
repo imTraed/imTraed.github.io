@@ -68,7 +68,7 @@ window.PORTFOLIO = {
       text: T("Real-time object detection with YOLO26 on webcam or video, GPU or CPU, road mode and Spanish labels.", 'Detección de objetos en tiempo real con YOLO26 en webcam o vídeo, con GPU o CPU, modo carretera y etiquetas en español.') },
     { name: 'casano-menu-qr', title: T('Casano QR Menu', 'Casano Menú QR'), cat: T('Clients & products', 'Clientes y productos'), year: '2026', wall: true, sketch: 'web', demo: 'https://casano-menu.casano.workers.dev/',
       stack: ['React', 'TypeScript', 'Cloudflare Workers'],
-      text: T("QR digital menu for a food shop, with a hidden admin panel, instant price updates and printable table cards. Private code.", 'Menú digital por QR para un local de comida, con panel de administración oculto, precios que se actualizan al instante y tarjetas de mesa imprimibles. Código privado.') },
+      text: T("QR digital menu for a food shop, with an admin panel, instant price updates and printable table cards. Private code.", 'Menú digital por QR para un local de comida, con panel admin, precios que se actualizan al instante y tarjetas de mesa imprimibles. Código privado.') },
     { name: 'devia-lead-bot', title: 'devIA Lead Bot', cat: T('Clients & products', 'Clientes y productos'), year: '2026', sketch: 'route',
       stack: ['Python', 'Selenium', 'Playwright', 'SQLite'],
       text: T("Prospecting tool: Google Maps business capture, local mini-CRM and verified WhatsApp follow-up. Private code.", 'Herramienta de prospección: captura negocios de Google Maps, mini-CRM local y seguimiento verificado por WhatsApp. Código privado.') },
