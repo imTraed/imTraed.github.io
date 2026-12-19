@@ -389,3 +389,18 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
   .power-track{width:44px;touch-action:none}
   .power-label::after{content:" ↓"}
 }
+
+/* etiqueta del perro: solo un "?" pequeño junto a su cabeza, para no tapar el garaje */
+.label.z-buddy span{display:none}
+.label.z-buddy b{border-radius:50%;width:24px;height:24px;display:grid;place-items:center;padding:0;font-size:12px;box-shadow:0 0 0 2px var(--accent)}
+.label.z-buddy::after{height:10px}
+.label.z-buddy::before{display:none}
+.label.z-buddy:hover b,.label.z-buddy.hot b{background:var(--accent);color:var(--ink)}
+
+/* aviso de idioma bajo EN / ES */
+.top-r{position:relative}
+.lang-nudge{position:absolute;top:calc(100% + 10px);left:0;background:var(--ink);color:var(--paper);font-size:10px;font-weight:700;letter-spacing:.1em;padding:6px 9px;white-space:nowrap;box-shadow:3px 3px 0 var(--accent);pointer-events:none;animation:nudge-in .4s ease-out,nudge-bob 1.4s ease-in-out .4s infinite;transition:opacity .6s}
+.lang-nudge::before{content:"";position:absolute;left:18px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+.lang-nudge.bye{opacity:0}
+@keyframes nudge-in{from{opacity:0;transform:translateY(-6px)}}
+@keyframes nudge-bob{50%{transform:translateY(3px)}}

@@ -205,6 +205,14 @@
   document.documentElement.lang = window.LANG;
   if (window.LANG === 'es') document.querySelectorAll('[data-es]').forEach(el => { el.textContent = el.dataset.es; });
   document.querySelectorAll('#lang [data-l]').forEach(s => s.classList.toggle('on', s.dataset.l === window.LANG));
+  // aviso bajo EN / ES, en el otro idioma, solo hasta que la persona elija uno
+  (() => {
+    let chosen = false; try { chosen = localStorage.getItem('lang') !== null; } catch {}
+    const n = document.querySelector('#lang-nudge'); if (chosen || !n) return;
+    n.textContent = window.LANG === 'es' ? 'ENGLISH? TAP HERE ↑' : '¿ESPAÑOL? TOCA AQUÍ ↑';
+    setTimeout(() => { n.hidden = false; }, 1800);
+    setTimeout(() => n.classList.add('bye'), 11000);
+  })();
   document.querySelector('#lang').onclick = () => {
     try { localStorage.setItem('lang', window.LANG === 'es' ? 'en' : 'es'); } catch {}
     location.reload();

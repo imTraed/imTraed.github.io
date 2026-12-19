@@ -538,10 +538,10 @@ const LABELS = [
   ['desk', '02', T('ABOUT ME', 'SOBRE MÍ'), V(-4.4, 2.95, -5.4)],
   ['pool', '03', T('POOL', 'BILLAR'), V(3.2, 1.35, 1.2)],
   ['quad', '04', T('AWARDS', 'LOGROS'), V(-7.8, 2.75, -1.95)],
-  ['buddy', '?', T('HELLO?', '¿HOLA?'), V(-1.2, 2.0, 1.4)],
+  ['buddy', '?', T('HELLO?', '¿HOLA?'), V(-1.2, 1.3, 1.4)],   // el del perro es solo un "?" pequeño, pegado a su cabeza
 ];
 const labelEls = LABELS.map(([zone, n, text, pos]) => {
-  const b = document.createElement('button'); b.className = 'label'; b.dataset.go = zone;
+  const b = document.createElement('button'); b.className = 'label z-' + zone; b.dataset.go = zone; b.setAttribute('aria-label', text);
   b.innerHTML = `<b>${n}</b><span>"${text}"</span>`; $('#labels').append(b);
   return {el: b, pos, zone};
 });
