@@ -648,12 +648,16 @@ function poolDown(e) {
   const p = tablePoint(e); if (!p) return;
   const c = game.ball(0);
   if (game.inHand && Math.hypot(p.x - c.x, p.z - c.z) < RADIUS * 3.2) { dragCue = true; return; }
-  pull = {x: e.clientX, y: e.clientY, clientX: e.clientX, clientY: e.clientY, mouse: e.pointerType === 'mouse'};
+  if (e.pointerType !== 'mouse') { aimAt = true; aimTo(p, c); return; }   // táctil: apunta hacia el dedo
+  pull = {x: e.clientX, y: e.clientY, clientX: e.clientX, clientY: e.clientY, mouse: true};
 }
+let aimAt = false;
+function aimTo(p, c) { if (Math.hypot(p.x - c.x, p.z - c.z) > RADIUS * 1.5) aimAngle = Math.atan2(p.z - c.z, p.x - c.x); }
 function poolMove(e) {
   if (!myTurn()) return;
   const c = game.ball(0);
   if (dragCue) { const p = tablePoint(e); if (p && game.canPlaceCue(p.x, p.z)) { c.x = p.x; c.z = p.z; } return; }
+  if (aimAt) { const p = tablePoint(e); if (p) aimTo(p, c); return; }
   if (pull) {
     const dx = e.clientX - pull.x, dy = e.clientY - pull.y, len = Math.hypot(dx, dy);
     if (!pull.mouse && len > 14) { // táctil: tirachinas, el tiro sale al lado contrario del arrastre
@@ -669,7 +673,7 @@ function poolMove(e) {
   if (e.pointerType === 'mouse') { const p = tablePoint(e); if (p && Math.hypot(p.x - c.x, p.z - c.z) > RADIUS) aimAngle = Math.atan2(p.z - c.z, p.x - c.x); }
 }
 function poolRelease(cancel) {
-  dragCue = false;
+  dragCue = false; aimAt = false;
   if (!pull) return;
   const min = pull.mouse ? .05 : .1;                     // en táctil hace falta un arrastre claro para tirar
   pull = null;
@@ -741,8 +745,22 @@ function swipeUI() {
   swipeEl.classList.toggle('at-l', k < -.95); swipeEl.classList.toggle('at-r', k > .95);
   if (Math.abs(k) > .3) swipeEl.classList.add('used');
 }
-/* ── medidor de fuerza (solo muestra; la fuerza se da arrastrando) ── */
+/* ── medidor de fuerza: con ratón solo muestra; en táctil es el palo que se baja para tirar ── */
 const powerEl = $('#power');
+let powerDrag = null;
+const powerTrack = $('#power-track');
+powerTrack.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' || !myTurn()) return;
+  e.preventDefault(); try { powerTrack.setPointerCapture(e.pointerId); } catch {}
+  powerDrag = {y: e.clientY, h: powerTrack.getBoundingClientRect().height};
+});
+powerTrack.addEventListener('pointermove', e => {
+  if (!powerDrag) return;
+  power = THREE.MathUtils.clamp((e.clientY - powerDrag.y) / (powerDrag.h * .85), 0, 1); renderPower();
+});
+const powerUp = cancel => { if (!powerDrag) return; powerDrag = null; if (!cancel && power >= .04) shoot(); else { power = 0; renderPower(); } };
+powerTrack.addEventListener('pointerup', () => powerUp(false));
+powerTrack.addEventListener('pointercancel', () => powerUp(true));
 function renderPower() { powerEl.style.setProperty('--p', power.toFixed(3)); $('#power-out').textContent = Math.round(power * 100) + '%'; }
 
 $('#pool-exit').onclick = () => go('overview');   // salir del billar al garaje
@@ -764,7 +782,7 @@ function renderHUD() {
     $('#pool-hint').textContent = game.over ? T('Press "NEW GAME" for a rematch.', 'Pulsa "NUEVA PARTIDA" para la revancha.')
       : !myTurn() ? (game.busy ? '' : T(`${game.names[game.turn]}'s turn…`, `Turno de ${game.names[game.turn]}…`))
       : game.inHand ? T('Ball in hand: drag the cue ball anywhere. Then shoot.', 'Bola en mano: arrastra la blanca a donde quieras. Luego tira.')
-      : touch ? T('Drag a little to aim. Pull further back to add power and let go. Back to start = cancel.', 'Arrastra un poco para apuntar. Tira más hacia atrás para dar fuerza y suelta. Volver al inicio = cancelar.') : T('Aim with the mouse. Click and drag to charge power; release to shoot.', 'Apunta con el ratón. Haz clic y arrastra para cargar la fuerza; suelta para tirar.');
+      : touch ? T('Touch the table to aim. Pull the cue down on the left bar and let go to shoot.', 'Toca la mesa para apuntar. Baja el palo en la barra de la izquierda y suelta para tirar.') : T('Aim with the mouse. Click and drag to charge power; release to shoot.', 'Apunta con el ratón. Haz clic y arrastra para cargar la fuerza; suelta para tirar.');
     $('#power').classList.toggle('off', !myTurn());
   }
   if (game.msg.at !== lastMsg) {

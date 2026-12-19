@@ -381,3 +381,11 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 /* billar: botón para salir, encima de "NUEVA PARTIDA" */
 .pool-btns .exit{background:var(--ink);color:var(--paper)}
 @media (max-width:760px){.pool-btns{display:grid;gap:8px}}
+
+/* táctil: la barra de fuerza es el palo que se baja para tirar (como 8 Ball Pool) */
+@media (pointer:coarse){
+  #pool .power{pointer-events:auto}
+  #pool .power.off{pointer-events:none}
+  .power-track{width:44px;touch-action:none}
+  .power-label::after{content:" ↓"}
+}
