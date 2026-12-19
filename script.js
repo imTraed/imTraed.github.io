@@ -254,7 +254,7 @@ function buildRoom() {
   for (let i = 0; i < 9; i++) box(.64, .05, .06, .75, 0, .35 + i * .4, 0, ladder);
 
   // neumáticos apilados
-  for (let i = 0; i < 3; i++) { const t = add(new THREE.TorusGeometry(.34, .15, 14, 30), .07, -7.2, .15 + i * .3, -3.3); t.rotation.x = Math.PI / 2; }
+  for (let i = 0; i < 3; i++) { const t = add(new THREE.TorusGeometry(.34, .15, 14, 30), .07, -7.2, .15 + i * .3, -3.95); t.rotation.x = Math.PI / 2; }
   // conos
   const coneTex = new THREE.MeshLambertMaterial({map: stripesTex(3)});
   for (const [x, z] of [[-2.9, 4.4], [-3.6, 4.9]]) {
@@ -369,7 +369,7 @@ function buildGallery() {
 
 /* ── quad (Motor) ── */
 function buildTrophies() {
-  const g = new THREE.Group(); g.position.set(-7.85, 0, 5.05); g.rotation.y = Math.PI / 2; g.userData.zone = 'quad'; scene.add(g); zones.trophies = g;
+  const g = new THREE.Group(); g.position.set(-7.85, 0, -1.95); g.rotation.y = Math.PI / 2; g.userData.zone = 'quad'; scene.add(g); zones.trophies = g;
   for (const x of [-.85, .85]) box(.06, 2.2, .45, .35, x, 1.1, 0, g);
   for (const y of [.15, .85, 1.55, 2.2]) box(1.76, .05, .45, .45, 0, y, 0, g);
   const cup = (x, y, s, l, k) => {
@@ -522,7 +522,7 @@ const views = {
   gallery: {pos: V(3.8, 1.85, -.15), look: V(3.8, 1.85, -6.15)},
   desk: {pos: V(-4.3, 2.35, -2.3), look: V(-4.45, 1.3, -5.6)},
   pool: {pos: V(mobile ? 3.2 : 3.75, mobile ? 4.6 : 3.4, mobile ? 4.6 : 3.7), look: V(mobile ? 3.2 : 3.8, .7, 1.25)},
-  quad: {pos: V(-3.75, 1.55, 5.05), look: V(-7.85, 1.2, 5.05)},
+  quad: {pos: V(-3.75, 1.55, -1.95), look: V(-7.85, 1.2, -1.95)},
 };
 const INFO = {
   overview: null,
@@ -536,7 +536,7 @@ const LABELS = [
   ['gallery', '01', T('PROJECTS', 'PROYECTOS'), V(3.8, 3.05, -6)],
   ['desk', '02', T('ABOUT ME', 'SOBRE MÍ'), V(-4.4, 2.95, -5.4)],
   ['pool', '03', T('POOL', 'BILLAR'), V(3.2, 1.35, 1.2)],
-  ['quad', '04', T('AWARDS', 'LOGROS'), V(-7.8, 2.75, 5.05)],
+  ['quad', '04', T('AWARDS', 'LOGROS'), V(-7.8, 2.75, -1.95)],
   ['buddy', '?', T('HELLO?', '¿HOLA?'), V(-1.2, 2.0, 1.4)],
 ];
 const labelEls = LABELS.map(([zone, n, text, pos]) => {
@@ -847,7 +847,9 @@ const MAX_QUALITY = quality;
 function updateLabels() {
   for (const l of labelEls) {
     tmp.copy(l.pos).project(camera);
-    l.el.style.transform = `translate(${(tmp.x * .5 + .5) * innerWidth}px, ${(-tmp.y * .5 + .5) * innerHeight - 30}px) translate(-50%,-100%)`;
+    if (!l.w) l.w = l.el.offsetWidth;                                   // ancho medido una vez (se borra al redimensionar)
+    const half = l.w / 2 + 8, sx = Math.min(innerWidth - half, Math.max(half, (tmp.x * .5 + .5) * innerWidth));   // nunca se sale de la pantalla
+    l.el.style.transform = `translate(${sx}px, ${(-tmp.y * .5 + .5) * innerHeight - 30}px) translate(-50%,-100%)`;
     l.el.style.visibility = tmp.z < 1 ? '' : 'hidden';
   }
   if (!bubble.hidden) { tmp.set(-1.2, 2.05, 1.4).project(camera); bubble.style.transform = `translate(${(tmp.x * .5 + .5) * innerWidth}px, ${(-tmp.y * .5 + .5) * innerHeight}px) translate(-20%,-100%)`; }
@@ -950,7 +952,7 @@ function frame(now) {
 
 let resizeTimer;
 addEventListener('resize', () => {
-  fitView();
+  fitView(); labelEls.forEach(l => { l.w = 0; });
   renderer.setSize(innerWidth, innerHeight); sceneDirty = true;
   clearTimeout(resizeTimer); resizeTimer = setTimeout(resizeTargets, 150);
 });
