@@ -632,6 +632,21 @@ function setHover(h) {
 }
 const canvas = renderer.domElement;
 
+/* toque en una zona donde no hay nada: un globito corto (broma o pista), sin sacarte de la zona */
+const pokeEl = document.createElement('div'); pokeEl.className = 'poke'; pokeEl.hidden = true; document.body.append(pokeEl);
+const JOKES = T(['NOTHING HERE.', 'NOPE.', 'JUST DUST.', '*TAP TAP*', 'NOT THAT ONE.'], ['AQUÍ NO HAY NADA.', 'NOP.', 'SOLO POLVO.', '*TOC TOC*', 'ESO NO.']);
+const HINTS = T({desk: 'TRY THE SCREEN', gallery: 'TRY A CARD', quad: 'TRY THE CERTIFICATE'}, {desk: 'PRUEBA LA PANTALLA', gallery: 'PRUEBA UNA TARJETA', quad: 'PRUEBA EL CERTIFICADO'});
+let pokes = 0, pokeTimer;
+function poke(e) {
+  const hint = HINTS[state];
+  pokeEl.textContent = `"${hint && pokes % 2 ? hint : JOKES[pokes % JOKES.length]}"`; pokes++;
+  pokeEl.hidden = false;
+  const half = pokeEl.offsetWidth / 2 + 10;                         // que nunca se corte en los bordes
+  pokeEl.style.left = Math.min(innerWidth - half, Math.max(half, e.clientX)) + 'px'; pokeEl.style.top = Math.max(60, e.clientY) + 'px';
+  pokeEl.classList.remove('show'); pokeEl.offsetWidth; pokeEl.classList.add('show');
+  clearTimeout(pokeTimer); pokeTimer = setTimeout(() => { pokeEl.hidden = true; }, 1300);
+}
+
 /* ── punteros: en el billar apuntan / mueven la blanca; fuera, giran la cámara y eligen objetos ── */
 let aimAngle = 0, power = 0, acc = 0, dragCue = false, charging = 0;
 const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(TOP + RADIUS * TS)), hitPt = new THREE.Vector3();
@@ -710,8 +725,8 @@ canvas.addEventListener('pointerup', e => {
   const h = pick(e);
   hideTip();
   if (state === 'overview') { if (h) go(h.zone); return; }      // 1er clic: ir a la zona
-  if (!h || h.out) return go('overview');                           // clic fuera: volver al portfolio
-  if (h.item) window.openPortfolioPanel(h.item);                     // 2º clic: el objeto abre su panel
+  if (!h || h.out || !h.item) return poke(e);                       // clic fuera: un detalle, no te saca de la zona
+  window.openPortfolioPanel(h.item);                                 // 2º clic: el objeto abre su panel
 });
 canvas.addEventListener('pointercancel', () => { down = null; dragging = false; if (state === 'pool') poolRelease(true); });
 canvas.addEventListener('wheel', e => { if (state === 'overview') zoom = THREE.MathUtils.clamp(zoom + e.deltaY * .0008, .55, 1.25); }, {passive: true});

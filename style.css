@@ -411,3 +411,9 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 
 /* iconos de proyectos: sin caja ni fondo, solo el dibujo */
 .proj canvas,.row canvas,.proj-head canvas{background:none!important;border:0!important;box-shadow:none!important;border-image:none!important}
+
+/* globito al tocar donde no hay nada */
+.poke{position:fixed;z-index:25;transform:translate(-50%,-130%);background:var(--ink);color:var(--paper);font:700 11px/1 var(--sans);letter-spacing:.1em;padding:7px 10px;white-space:nowrap;pointer-events:none;box-shadow:3px 3px 0 var(--accent)}
+.poke::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ink)}
+.poke.show{animation:poke 1.3s ease-out forwards}
+@keyframes poke{0%{opacity:0;transform:translate(-50%,-100%) scale(.7) rotate(-6deg)}15%{opacity:1;transform:translate(-50%,-135%) scale(1.05) rotate(-3deg)}25%{transform:translate(-50%,-130%) scale(1) rotate(-3deg)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-160%) rotate(-3deg)}}
