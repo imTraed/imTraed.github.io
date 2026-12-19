@@ -205,13 +205,12 @@
   document.documentElement.lang = window.LANG;
   if (window.LANG === 'es') document.querySelectorAll('[data-es]').forEach(el => { el.textContent = el.dataset.es; });
   document.querySelectorAll('#lang [data-l]').forEach(s => s.classList.toggle('on', s.dataset.l === window.LANG));
-  // aviso bajo EN / ES, en el otro idioma, solo hasta que la persona elija uno
+  // aviso bajo EN / ES, en el otro idioma: sale al entrar, se desvanece a los 9 s y vuelve cada 35 s
   (() => {
-    let chosen = false; try { chosen = localStorage.getItem('lang') !== null; } catch {}
-    const n = document.querySelector('#lang-nudge'); if (chosen || !n) return;
+    const n = document.querySelector('#lang-nudge'); if (!n) return;
     n.textContent = window.LANG === 'es' ? 'ENGLISH? TAP HERE ↑' : '¿ESPAÑOL? TOCA AQUÍ ↑';
-    setTimeout(() => { n.hidden = false; }, 1800);
-    setTimeout(() => n.classList.add('bye'), 11000);
+    const show = () => { n.hidden = false; n.classList.remove('bye'); n.style.animation = 'none'; n.offsetWidth; n.style.animation = ''; setTimeout(() => n.classList.add('bye'), 9000); };
+    setTimeout(() => { show(); setInterval(show, 35000); }, 1800);
   })();
   document.querySelector('#lang').onclick = () => {
     try { localStorage.setItem('lang', window.LANG === 'es' ? 'en' : 'es'); } catch {}
