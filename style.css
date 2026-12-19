@@ -377,3 +377,7 @@ body:not(.failed) .grain{display:none}
 
 /* sin zoom con los dedos ni doble toque */
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+
+/* billar: botón para salir, encima de "NUEVA PARTIDA" */
+.pool-btns .exit{background:var(--ink);color:var(--paper)}
+@media (max-width:760px){.pool-btns{display:grid;gap:8px}}

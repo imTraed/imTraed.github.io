@@ -745,6 +745,7 @@ function swipeUI() {
 const powerEl = $('#power');
 function renderPower() { powerEl.style.setProperty('--p', power.toFixed(3)); $('#power-out').textContent = Math.round(power * 100) + '%'; }
 
+$('#pool-exit').onclick = () => go('overview');   // salir del billar al garaje
 $('#reset').onclick = () => { game.reset(); aimAngle = 0; power = 0; ai = null; renderPower(); hudKey = ''; };
 
 /* ── marcador ── */
